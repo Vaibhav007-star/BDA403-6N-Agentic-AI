@@ -5,7 +5,7 @@
 ---
 
 ## 1. Objectives
-1. Design and build a customized GPT assistant for a real-world application (**Prof. Ada — Socratic AI & Data Science Tutor**, alongside additional presets `code_reviewer` and `interview_coach`).
+1. Design and build a customized GPT assistant for a real-world application (**AgriMitra — Smart Crop & Soil Advisor**, alongside additional presets `socratic_tutor`, `code_reviewer`, and `interview_coach`).
 2. Explicitly define the assistant's **persona, objectives, instructions, constraints, and expected output format**.
 3. Test the assistant using **five diverse prompts** covering conceptual analogies, debugging, active recall, anti-cheating guardrails, and uncertainty handling.
 4. **Evaluate** the initial baseline responses (`v1`), **refine** the system instructions (`v2`), and document the improvements, screenshots, observations, and learning outcomes.

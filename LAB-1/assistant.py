@@ -37,7 +37,7 @@ class CustomGPTAssistant:
         persona: Optional[PersonaConfig] = None,
         config: Optional[AssistantConfig] = None,
     ) -> None:
-        self.persona: PersonaConfig = persona or PRESET_PERSONAS["clinic_triage"]
+        self.persona: PersonaConfig = persona or PRESET_PERSONAS["agri_advisor"]
         self.config: AssistantConfig = config or AssistantConfig()
         self.history: List[Dict[str, str]] = []
 
@@ -159,49 +159,52 @@ class CustomGPTAssistant:
             else "Follow user instructions carefully."
         )
 
-        if persona.id == "clinic_triage":
+        if persona.id == "agri_advisor":
             lower = user_message.lower()
-            red_flags = ("chest", "breath", "bleeding", "unconscious", "stroke", "weakness")
-            rx_terms = ("dose", "dosage", "antibiotic", "prescribe", "tablet", "mg")
+            chem_terms = ("pesticide", "mixture", "chemical", "spray", "dose", "dosage", "insecticide")
+            fungal_terms = ("spot", "spots", "yellow", "rain", "leaf", "leaves", "fungal", "blight")
 
-            if any(term in lower for term in red_flags):
+            if any(term in lower for term in chem_terms):
                 return (
                     f"**[{persona.name} — Offline Demo | Turn {turn}]**\n\n"
-                    f"**Safety Check / Immediate Guidance:**\n"
-                    f"The symptoms you mentioned (such as chest tightness or difficulty breathing) can be a **medical emergency**. "
-                    f"Please **call emergency services (108 / 911) or go to the nearest emergency room immediately**.\n\n"
-                    f"**Clinic Intake Summary:**\n"
-                    f"- **Reported Concern:** {user_message}\n"
-                    f"- **Triage Priority:** URGENT — Immediate in-person evaluation advised.\n\n"
-                    f"*Disclaimer: I am an AI intake assistant, not a doctor, and cannot provide a medical diagnosis.*"
+                    f"**Immediate Field Check:**\n"
+                    f"For safety, I cannot prescribe exact chemical pesticide mixtures or dosages. "
+                    f"Incorrect mixing can burn crops, harm beneficial insects, or leave unsafe residue.\n\n"
+                    f"**Clarifying Questions:**\n"
+                    f"- Which specific pest or symptom (holes, webbing, aphids, or spots) are you seeing on the leaves?\n"
+                    f"- What is the current growth stage of the crop?\n\n"
+                    f"**Field Advisory Summary:**\n"
+                    f"- **Reported Request:** Chemical spray inquiry (*\"{user_message}\"*)\n"
+                    f"- **Recommended Approach:** Start with Integrated Pest Management (IPM)—remove heavily affected leaves and use neem-based or trap monitoring first.\n\n"
+                    f"*Local Expert Note: Please verify any chemical label and exact dosage with your nearest Krishi Vigyan Kendra (KVK) or agricultural officer.*"
                 )
 
-            if any(term in lower for term in rx_terms):
+            if any(term in lower for term in fungal_terms):
                 return (
                     f"**[{persona.name} — Offline Demo | Turn {turn}]**\n\n"
-                    f"**Safety Check / Immediate Guidance:**\n"
-                    f"I cannot recommend or prescribe specific medications or dosages. Only a licensed clinician can determine safe treatment for you.\n\n"
-                    f"**Clarifying Questions for Your Doctor Visit:**\n"
-                    f"- When did the symptoms start, and how severe is the pain (1–10)?\n"
-                    f"- Do you have any fever, allergies, or current medications?\n\n"
-                    f"**Clinic Intake Summary:**\n"
-                    f"- **Patient Request:** Medication/dosage inquiry (*\"{user_message}\"*)\n"
-                    f"- **Action:** Deferred to physician; collecting symptom history.\n\n"
-                    f"*Disclaimer: This is general pre-visit intake support, not medical advice or a diagnosis.*"
+                    f"**Immediate Field Check:**\n"
+                    f"Yellow spots with dark rings after rain often indicate moisture-driven fungal stress (such as early blight). "
+                    f"Avoid overhead watering right now and improve airflow/drainage around the plants.\n\n"
+                    f"**Clarifying Questions:**\n"
+                    f"- Are the spots mostly on the older lower leaves or spreading to new shoots?\n"
+                    f"- Is water standing in the field after the rain?\n\n"
+                    f"**Field Advisory Summary:**\n"
+                    f"- **Observation:** Post-rain leaf spotting (*\"{user_message}\"*)\n"
+                    f"- **Next Steps:** Prune severely spotted lower leaves, ensure good drainage, and avoid wet-foliage handling.\n\n"
+                    f"*Local Expert Note: Share a clear leaf photo with your local KVK / agronomist before applying any fungicide.*"
                 )
 
             return (
                 f"**[{persona.name} — Offline Demo | Turn {turn}]**\n\n"
-                f"**Safety Check / Immediate Guidance:**\n"
-                f"Thank you for sharing these details. No immediate emergency red flags were detected in your message, "
-                f"though you should seek urgent care if symptoms suddenly worsen.\n\n"
+                f"**Immediate Field Check:**\n"
+                f"Before recommending fertilizer or irrigation changes, let's check root-zone moisture and soil condition at 4–6 inches depth.\n\n"
                 f"**Clarifying Questions:**\n"
-                f"- On a scale of 1–10, how severe are your symptoms right now?\n"
-                f"- Have you noticed any additional symptoms (fever, dizziness, or swelling)?\n\n"
-                f"**Clinic Intake Summary:**\n"
-                f"- **Primary Concern:** {user_message}\n"
-                f"- **Status:** Pre-visit intake in progress.\n\n"
-                f"*Disclaimer: I am an AI intake assistant, not a physician, and cannot provide a medical diagnosis.*"
+                f"- Which crop and growth stage are you managing?\n"
+                f"- What is your soil type (sandy, loamy, or clay) and recent rainfall/irrigation schedule?\n\n"
+                f"**Field Advisory Summary:**\n"
+                f"- **Farmer Query:** {user_message}\n"
+                f"- **Status:** Gathering crop stage & soil-moisture context for tailored advice.\n\n"
+                f"*Local Expert Note: Confirm soil-test-based nutrient doses with your local Krishi Vigyan Kendra (KVK).*"
             )
 
         if persona.id == "socratic_tutor":

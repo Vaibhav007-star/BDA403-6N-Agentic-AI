@@ -1,7 +1,7 @@
 const state = {
   sessionId: null,
   presets: [],
-  activePersonaId: "clinic_triage",
+  activePersonaId: "agri_advisor",
   activePersona: null,
   customPayload: null,
 };
