@@ -85,9 +85,9 @@ python -m pytest tests -v
 
 ## 5. Output Screenshots
 
-| PulseChat Web UI (Nordic Slate & Mint) | Automated Demo & Memory Output |
+| Single-Turn Mode (Stateless, 0 Memory) | Multi-Turn Mode (Live Conversational Memory) |
 |---|---|
-| ![PulseChat Web UI](./screenshots/02_pulsechat_web_ui.png) | ![Lab 2 Demo Output](./screenshots/01_lab2_demo_output.png) |
+| ![Single-Turn Chat](./screenshots/01_lab2_single_turn_chat.png) | ![Multi-Turn Memory Chat](./screenshots/02_lab2_multi_turn_memory.png) |
 
 ---
 
