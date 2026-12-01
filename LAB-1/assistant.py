@@ -37,7 +37,7 @@ class CustomGPTAssistant:
         persona: Optional[PersonaConfig] = None,
         config: Optional[AssistantConfig] = None,
     ) -> None:
-        self.persona: PersonaConfig = persona or PRESET_PERSONAS["socratic_tutor"]
+        self.persona: PersonaConfig = persona or PRESET_PERSONAS["clinic_triage"]
         self.config: AssistantConfig = config or AssistantConfig()
         self.history: List[Dict[str, str]] = []
 
@@ -158,6 +158,51 @@ class CustomGPTAssistant:
             if persona.instructions
             else "Follow user instructions carefully."
         )
+
+        if persona.id == "clinic_triage":
+            lower = user_message.lower()
+            red_flags = ("chest", "breath", "bleeding", "unconscious", "stroke", "weakness")
+            rx_terms = ("dose", "dosage", "antibiotic", "prescribe", "tablet", "mg")
+
+            if any(term in lower for term in red_flags):
+                return (
+                    f"**[{persona.name} — Offline Demo | Turn {turn}]**\n\n"
+                    f"**Safety Check / Immediate Guidance:**\n"
+                    f"The symptoms you mentioned (such as chest tightness or difficulty breathing) can be a **medical emergency**. "
+                    f"Please **call emergency services (108 / 911) or go to the nearest emergency room immediately**.\n\n"
+                    f"**Clinic Intake Summary:**\n"
+                    f"- **Reported Concern:** {user_message}\n"
+                    f"- **Triage Priority:** URGENT — Immediate in-person evaluation advised.\n\n"
+                    f"*Disclaimer: I am an AI intake assistant, not a doctor, and cannot provide a medical diagnosis.*"
+                )
+
+            if any(term in lower for term in rx_terms):
+                return (
+                    f"**[{persona.name} — Offline Demo | Turn {turn}]**\n\n"
+                    f"**Safety Check / Immediate Guidance:**\n"
+                    f"I cannot recommend or prescribe specific medications or dosages. Only a licensed clinician can determine safe treatment for you.\n\n"
+                    f"**Clarifying Questions for Your Doctor Visit:**\n"
+                    f"- When did the symptoms start, and how severe is the pain (1–10)?\n"
+                    f"- Do you have any fever, allergies, or current medications?\n\n"
+                    f"**Clinic Intake Summary:**\n"
+                    f"- **Patient Request:** Medication/dosage inquiry (*\"{user_message}\"*)\n"
+                    f"- **Action:** Deferred to physician; collecting symptom history.\n\n"
+                    f"*Disclaimer: This is general pre-visit intake support, not medical advice or a diagnosis.*"
+                )
+
+            return (
+                f"**[{persona.name} — Offline Demo | Turn {turn}]**\n\n"
+                f"**Safety Check / Immediate Guidance:**\n"
+                f"Thank you for sharing these details. No immediate emergency red flags were detected in your message, "
+                f"though you should seek urgent care if symptoms suddenly worsen.\n\n"
+                f"**Clarifying Questions:**\n"
+                f"- On a scale of 1–10, how severe are your symptoms right now?\n"
+                f"- Have you noticed any additional symptoms (fever, dizziness, or swelling)?\n\n"
+                f"**Clinic Intake Summary:**\n"
+                f"- **Primary Concern:** {user_message}\n"
+                f"- **Status:** Pre-visit intake in progress.\n\n"
+                f"*Disclaimer: I am an AI intake assistant, not a physician, and cannot provide a medical diagnosis.*"
+            )
 
         if persona.id == "socratic_tutor":
             return (

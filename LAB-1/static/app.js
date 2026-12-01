@@ -1,7 +1,7 @@
 const state = {
   sessionId: null,
   presets: [],
-  activePersonaId: "socratic_tutor",
+  activePersonaId: "clinic_triage",
   activePersona: null,
   customPayload: null,
 };
