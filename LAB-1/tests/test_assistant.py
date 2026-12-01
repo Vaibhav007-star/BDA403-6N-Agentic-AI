@@ -88,3 +88,32 @@ def test_custom_persona_and_markdown_export() -> None:
     assert "# Chat Transcript — Chef Byte" in transcript
     assert "Suggest 5-ingredient recipes." in transcript
     assert "Quick dinner idea?" in transcript
+
+
+def test_web_api_session_chat_and_export() -> None:
+    from fastapi.testclient import TestClient
+    from server import app
+
+    client = TestClient(app)
+
+    home = client.get("/")
+    assert home.status_code == 200
+    assert "Atelier GPT" in home.text
+
+    presets_resp = client.get("/api/personas")
+    assert presets_resp.status_code == 200
+    assert len(presets_resp.json()["personas"]) >= 3
+
+    sess = client.post(
+        "/api/session",
+        json={"persona_id": "socratic_tutor", "provider": "demo", "temperature": 0.5},
+    ).json()
+    sid = sess["session_id"]
+
+    chat = client.post("/api/chat", json={"session_id": sid, "message": "What is attention?"})
+    assert chat.status_code == 200
+    assert "Prof. Ada" in chat.json()["reply"]
+
+    exported = client.get(f"/api/export/{sid}")
+    assert exported.status_code == 200
+    assert "What is attention?" in exported.text

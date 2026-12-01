@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atelier GPT — Custom Persona Studio (Lab 1)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Sidebar: Persona Studio -->
+    <aside class="sidebar" aria-label="Persona Studio">
+      <div class="brand">
+        <div class="brand-mark">A</div>
+        <div>
+          <div class="brand-title">Atelier GPT</div>
+          <div class="brand-sub">BDA403-6N · Lab 1 Studio</div>
+        </div>
+      </div>
+
+      <section class="panel-section">
+        <div class="section-label">Choose Persona</div>
+        <div id="presetList" class="preset-list"></div>
+        <button id="openCustomModalBtn" class="btn-outline full-width" type="button">
+          + Build Custom Persona
+        </button>
+      </section>
+
+      <section class="panel-section">
+        <div class="section-label">Runtime Settings</div>
+        <div class="field-row">
+          <label for="providerSelect">Backend</label>
+          <select id="providerSelect">
+            <option value="auto">Auto (Key or Demo)</option>
+            <option value="demo">Offline Demo</option>
+            <option value="openai">OpenAI</option>
+            <option value="gemini">Gemini</option>
+          </select>
+        </div>
+        <div class="field-row">
+          <label for="tempRange">
+            Temperature <span id="tempValue" class="mono-tag">0.7</span>
+          </label>
+          <input id="tempRange" type="range" min="0" max="1.5" step="0.1" value="0.7" />
+        </div>
+      </section>
+
+      <section class="panel-section grow">
+        <div class="section-header">
+          <span class="section-label">System Instructions</span>
+          <button id="copyPromptBtn" class="btn-ghost" type="button" title="Copy compiled instructions">
+            Copy
+          </button>
+        </div>
+        <pre id="systemPromptPreview" class="prompt-box"></pre>
+      </section>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      <header class="topbar">
+        <div class="active-persona">
+          <div class="persona-badge-row">
+            <h1 id="activeName">Prof. Ada (Socratic AI Tutor)</h1>
+            <span id="providerBadge" class="status-pill">DEMO</span>
+          </div>
+          <p id="activeRole" class="persona-role">Acting as a patient computer science and AI tutor</p>
+        </div>
+        <div class="topbar-actions">
+          <button id="resetBtn" class="btn-outline" type="button">Reset Chat</button>
+          <button id="exportBtn" class="btn-primary" type="button">Export .md</button>
+        </div>
+      </header>
+
+      <div id="objectivesBar" class="objectives-bar"></div>
+
+      <section id="chatFeed" class="chat-feed" aria-live="polite">
+        <div id="emptyState" class="empty-state">
+          <div class="empty-kicker">Custom GPT Assistant</div>
+          <h2>Start a guided conversation</h2>
+          <p id="emptyAudience">Designed for university students and self-learners.</p>
+          <div id="startersGrid" class="starters-grid"></div>
+        </div>
+      </section>
+
+      <form id="chatForm" class="composer">
+        <textarea
+          id="messageInput"
+          rows="1"
+          placeholder="Ask a question or test a prompt... (Enter to send, Shift+Enter for new line)"
+        ></textarea>
+        <button id="sendBtn" class="btn-send" type="submit">Send</button>
+      </form>
+    </main>
+  </div>
+
+  <!-- Custom Persona Builder Modal -->
+  <div id="customModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Build Custom Persona</h2>
+        <button id="closeCustomModalBtn" class="btn-ghost" type="button">Close</button>
+      </div>
+      <form id="customPersonaForm" class="modal-form">
+        <div class="form-grid">
+          <label>
+            Assistant Name
+            <input id="cName" type="text" value="Dr. Vega (Data Coach)" required />
+          </label>
+          <label>
+            Role
+            <input id="cRole" type="text" value="practical data science mentor" required />
+          </label>
+        </div>
+        <div class="form-grid">
+          <label>
+            Tone &amp; Style
+            <input id="cTone" type="text" value="Clear, encouraging, and evidence-driven." />
+          </label>
+          <label>
+            Target Audience
+            <input id="cAudience" type="text" value="B.Sc. Data Science students." />
+          </label>
+        </div>
+        <label>
+          Objectives (one per line)
+          <textarea id="cObjectives" rows="2">Connect statistical theory to real datasets.
+Promote reproducible Python workflows.</textarea>
+        </label>
+        <label>
+          Core Instructions (one per line)
+          <textarea id="cInstructions" rows="3">Explain assumptions before choosing a model.
+Provide concise pandas or scikit-learn snippets.</textarea>
+        </label>
+        <label>
+          Constraints &amp; Guardrails (one per line)
+          <textarea id="cConstraints" rows="2">Keep responses under 220 words.
+State uncertainty clearly instead of guessing.</textarea>
+        </label>
+        <label>
+          Expected Output Format
+          <input id="cOutput" type="text" value="Concept Summary -> Python Example -> Next Step." />
+        </label>
+        <div class="modal-footer">
+          <button id="cancelCustomBtn" class="btn-outline" type="button">Cancel</button>
+          <button class="btn-primary" type="submit">Apply Custom Persona</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

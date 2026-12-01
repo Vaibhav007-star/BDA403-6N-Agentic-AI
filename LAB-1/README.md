@@ -18,7 +18,9 @@
 LAB-1/
 ├── personas.py                        # PersonaConfig dataclass, build_system_prompt(), & 3 presets
 ├── assistant.py                       # CustomGPTAssistant (OpenAI, Gemini, or Offline Demo mode)
-├── app.py                             # Interactive Streamlit web UI + transcript export
+├── server.py                          # FastAPI backend for the Atelier GPT web application
+├── static/                            # Editorial-themed HTML/CSS/JS frontend (index.html, styles.css, app.js)
+├── app.py                             # Alternative Streamlit web UI + transcript export
 ├── cli.py                             # Terminal chat interface (/persona, /instructions, /reset, /exit)
 ├── evaluate_prompts.py                # 5-prompt test suite comparing v1 baseline vs v2 refined
 ├── Lab1_Custom_GPT_Assistant.ipynb    # Executable Jupyter Notebook for Lab 1
@@ -54,7 +56,13 @@ pip install -r requirements.txt
 Copy `.env.example` to `.env` and set either `OPENAI_API_KEY` or `GEMINI_API_KEY`.  
 If neither is set, all scripts, tests, and the UI automatically run in **Offline Demo Mode**.
 
-### Run the Streamlit Web UI
+### Run the Atelier GPT Website (Recommended)
+```powershell
+python server.py
+```
+Then open `http://127.0.0.1:8501` in your browser.
+
+### (Alternative) Run the Streamlit UI
 ```powershell
 streamlit run app.py
 ```
