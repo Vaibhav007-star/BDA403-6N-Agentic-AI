@@ -14,7 +14,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--persona",
         choices=list(PRESET_PERSONAS.keys()),
-        default="socratic_tutor",
+        default="agri_advisor",
         help="Initial persona preset to load.",
     )
     parser.add_argument(
