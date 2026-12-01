@@ -128,7 +128,10 @@ class CustomGPTAssistant:
             raise RuntimeError("GEMINI_API_KEY is not set.")
 
         model = self.config.model or os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
-        client = genai.Client(api_key=api_key)
+        client = genai.Client(
+            api_key=api_key,
+            http_options=types.HttpOptions(api_version="v1beta"),
+        )
 
         contents = [
             types.Content(
