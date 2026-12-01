@@ -130,3 +130,44 @@ def test_empty_prompt_raises_value_error() -> None:
         assistant.ask_once("   ")
     with pytest.raises(ValueError, match="empty"):
         assistant.chat("")
+
+
+def test_lab2_web_server_routes(monkeypatch) -> None:
+    import importlib.util
+    from fastapi.testclient import TestClient
+
+    lab2_dir = Path(__file__).resolve().parent.parent
+    sys.path.insert(0, str(lab2_dir))
+    spec = importlib.util.spec_from_file_location("lab2_server", lab2_dir / "server.py")
+    assert spec and spec.loader
+    lab2_server = importlib.util.module_from_spec(spec)
+    sys.modules["lab2_server"] = lab2_server
+    spec.loader.exec_module(lab2_server)
+
+    fake = _FakeClient()
+    monkeypatch.setattr(
+        lab2_server,
+        "_load_settings",
+        lambda: OpenAISettings(api_key="sk-test", model="gpt-4o-mini"),
+    )
+
+    client = TestClient(lab2_server.app)
+    home = client.get("/")
+    assert home.status_code == 200
+    assert "PulseChat" in home.text
+
+    sess = client.post("/api/session", json={"temperature": 0.5, "max_history_turns": 4}).json()
+    sid = sess["session_id"]
+    lab2_server._SESSIONS[sid]._client = fake
+
+    single = client.post("/api/chat", json={"session_id": sid, "message": "Hi", "mode": "single"})
+    assert single.status_code == 200
+    assert single.json()["memory"] == []
+
+    multi = client.post("/api/chat", json={"session_id": sid, "message": "Remember me", "mode": "multi"})
+    assert multi.status_code == 200
+    assert len(multi.json()["memory"]) == 2
+
+    cleared = client.post("/api/clear", json={"session_id": sid})
+    assert cleared.status_code == 200
+    assert cleared.json()["memory"] == []

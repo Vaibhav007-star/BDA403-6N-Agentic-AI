@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulseChat — Lab 2 Chat Completions &amp; Memory Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="layout">
+    <!-- Main Chat Area -->
+    <main class="main-panel">
+      <header class="header">
+        <div class="brand-wrap">
+          <div class="logo-dot"></div>
+          <div>
+            <h1>PulseChat · Lab 2</h1>
+            <div class="subtitle">
+              <span id="modelPill" class="mono-pill">loading...</span>
+              <span id="sourcePill" class="mint-pill">env</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mode-switch" role="group" aria-label="Conversation Mode">
+          <button id="modeMultiBtn" class="mode-btn active" type="button">
+            Multi-Turn (Memory)
+          </button>
+          <button id="modeSingleBtn" class="mode-btn" type="button">
+            Single-Turn (Stateless)
+          </button>
+        </div>
+      </header>
+
+      <section id="chatStream" class="chat-stream" aria-live="polite">
+        <div id="welcomeCard" class="welcome-card">
+          <div class="kicker">OpenAI Chat Completions API</div>
+          <h2>Test Single-Turn, Multi-Turn Memory &amp; Error Handling</h2>
+          <p>
+            Switch between <strong>Multi-Turn</strong> (stores context in conversational memory)
+            and <strong>Single-Turn</strong> (stateless one-shot queries), or inspect stored
+            memory live in the right panel.
+          </p>
+          <div class="quick-prompts">
+            <button class="chip-btn" type="button" data-prompt="In 2 sentences, explain what an LLM token is.">
+              Explain LLM tokens (Single-Turn)
+            </button>
+            <button class="chip-btn" type="button" data-prompt="Hi! I am Vaibhav, growing tomatoes on 2 acres in loamy soil.">
+              1. Introduce crop context (Memory)
+            </button>
+            <button class="chip-btn" type="button" data-prompt="What is my name, crop, and acreage?">
+              2. Test memory recall
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <form id="chatForm" class="input-dock">
+        <textarea
+          id="promptInput"
+          rows="1"
+          placeholder="Ask anything... (Enter to send, Shift+Enter for new line)"
+        ></textarea>
+        <button id="sendBtn" class="btn-teal" type="submit">Send</button>
+      </form>
+    </main>
+
+    <!-- Right Inspector: Memory, Controls & Exception Test -->
+    <aside class="inspector" aria-label="Memory and Controls">
+      <section class="card">
+        <div class="card-title">Parameters</div>
+        <label class="control-row">
+          <span>Temperature <strong id="tempVal" class="mono-inline">0.7</strong></span>
+          <input id="tempInput" type="range" min="0" max="1.5" step="0.1" value="0.7" />
+        </label>
+        <label class="control-row">
+          <span>Memory Window (turns) <strong id="turnsVal" class="mono-inline">6</strong></span>
+          <input id="turnsInput" type="range" min="1" max="15" step="1" value="6" />
+        </label>
+      </section>
+
+      <section class="card memory-card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">Conversational Memory</div>
+            <div id="memoryCount" class="card-sub">0 stored messages</div>
+          </div>
+          <button id="clearMemoryBtn" class="btn-soft" type="button">Clear</button>
+        </div>
+        <div id="memoryList" class="memory-list">
+          <div class="memory-empty">No messages in memory yet.</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-title">Exception Handling Demo</div>
+        <p class="card-desc">
+          Simulate an invalid API key to verify <code>AssistantAPIError</code> handling and
+          automatic memory rollback.
+        </p>
+        <button id="testErrBtn" class="btn-outline full" type="button">
+          Simulate Invalid Key Error
+        </button>
+        <div id="errResult" class="err-box hidden"></div>
+      </section>
+    </aside>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

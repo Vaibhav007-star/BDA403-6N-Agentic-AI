@@ -19,6 +19,8 @@
 LAB-2/
 ├── config.py                            # Secure credential loader (Colab Secrets -> .env / env vars)
 ├── chat_assistant.py                    # OpenAIChatAssistant (single-turn, multi-turn memory, exceptions)
+├── server.py                            # FastAPI backend for the PulseChat web app (port 8502)
+├── static/                              # Nordic Slate & Mint HTML/CSS/JS frontend
 ├── cli.py                               # Interactive CLI (--mode single|multi, /memory, /clear, /exit)
 ├── demo_queries.py                      # Automated single-turn, multi-turn, and exception test runner
 ├── Lab2_OpenAI_Chat_Completions.ipynb   # Google Colab / Jupyter Notebook for Lab 2
@@ -58,6 +60,12 @@ Copy-Item .env.example .env
 ```
 *(In Google Colab, add `OPENAI_API_KEY` in the **Secrets** sidebar instead.)*
 
+### Run the PulseChat Website (Recommended)
+```powershell
+python server.py
+```
+Then open `http://127.0.0.1:8502` in your browser.
+
 ### Run the Automated Demo Queries
 ```powershell
 python demo_queries.py
@@ -77,7 +85,9 @@ python -m pytest tests -v
 
 ## 5. Output Screenshots
 
-![Lab 2 Demo Output](./screenshots/01_lab2_demo_output.png)
+| PulseChat Web UI (Nordic Slate & Mint) | Automated Demo & Memory Output |
+|---|---|
+| ![PulseChat Web UI](./screenshots/02_pulsechat_web_ui.png) | ![Lab 2 Demo Output](./screenshots/01_lab2_demo_output.png) |
 
 ---
 

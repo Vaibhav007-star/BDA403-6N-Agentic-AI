@@ -91,10 +91,18 @@ def test_custom_persona_and_markdown_export() -> None:
 
 
 def test_web_api_session_chat_and_export() -> None:
+    import importlib.util
     from fastapi.testclient import TestClient
-    from server import app
 
-    client = TestClient(app)
+    lab1_dir = Path(__file__).resolve().parent.parent
+    sys.path.insert(0, str(lab1_dir))
+    spec = importlib.util.spec_from_file_location("lab1_server", lab1_dir / "server.py")
+    assert spec and spec.loader
+    lab1_server = importlib.util.module_from_spec(spec)
+    sys.modules["lab1_server"] = lab1_server
+    spec.loader.exec_module(lab1_server)
+
+    client = TestClient(lab1_server.app)
 
     home = client.get("/")
     assert home.status_code == 200
