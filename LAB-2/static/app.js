@@ -18,6 +18,7 @@ const el = {
   turnsInput: document.getElementById("turnsInput"),
   turnsVal: document.getElementById("turnsVal"),
   memoryCount: document.getElementById("memoryCount"),
+  memoryMeter: document.getElementById("memoryMeter"),
   memoryList: document.getElementById("memoryList"),
   clearMemoryBtn: document.getElementById("clearMemoryBtn"),
   testErrBtn: document.getElementById("testErrBtn"),
@@ -58,7 +59,11 @@ function appendMessage(role, content, tagLabel) {
 
 function renderMemory(memory) {
   const count = memory ? memory.length : 0;
-  el.memoryCount.textContent = `${count} stored message${count === 1 ? "" : "s"}`;
+  const maxMsgs = Math.max(1, parseInt(el.turnsInput.value, 10)) * 2;
+  const pct = Math.min(100, Math.round((count / maxMsgs) * 100));
+  if (el.memoryMeter) el.memoryMeter.style.width = `${pct}%`;
+
+  el.memoryCount.textContent = `${count} / ${maxMsgs} stored messages`;
   el.memoryList.innerHTML = "";
 
   if (!count) {
@@ -68,7 +73,7 @@ function renderMemory(memory) {
 
   for (const item of memory) {
     const div = document.createElement("div");
-    div.className = "mem-item";
+    div.className = `mem-item role-${item.role}`;
     const preview = item.content.length > 110 ? `${item.content.slice(0, 110)}...` : item.content;
     div.innerHTML = `
       <div class="mem-role">${escapeHtml(item.role)}</div>
@@ -115,6 +120,12 @@ async function sendPrompt(text) {
   const modeTag = state.mode === "single" ? "You · Single-Turn" : "You · Multi-Turn";
   appendMessage("user", cleaned, modeTag);
 
+  const typingNode = document.createElement("div");
+  typingNode.className = "msg assistant";
+  typingNode.innerHTML = `<div class="msg-tag">Thinking</div><div class="typing-dots"><span></span><span></span><span></span></div>`;
+  el.chatStream.appendChild(typingNode);
+  el.chatStream.scrollTop = el.chatStream.scrollHeight;
+
   try {
     const res = await fetch("/api/chat", {
       method: "POST",
@@ -125,6 +136,7 @@ async function sendPrompt(text) {
         mode: state.mode,
       }),
     });
+    typingNode.remove();
     const data = await res.json();
     if (!res.ok) {
       appendMessage("assistant", `Error: ${data.detail || "Request failed."}`, "Handled Error");
@@ -135,6 +147,7 @@ async function sendPrompt(text) {
     appendMessage("assistant", data.reply, replyTag);
     renderMemory(data.memory);
   } finally {
+    if (typingNode.parentNode) typingNode.remove();
     el.sendBtn.disabled = false;
     el.promptInput.focus();
   }
