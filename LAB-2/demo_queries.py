@@ -16,13 +16,8 @@ from config import ConfigurationError, OpenAISettings, load_openai_settings
 
 
 def run_demo() -> int:
-    # Support reading LAB-1/.env as fallback if LAB-2/.env is not created yet.
-    lab2_env = Path(__file__).resolve().parent / ".env"
-    lab1_env = Path(__file__).resolve().parent.parent / "LAB-1" / ".env"
-    env_to_use = lab2_env if lab2_env.exists() else lab1_env
-
     try:
-        settings = load_openai_settings(env_file=env_to_use)
+        settings = load_openai_settings()
     except ConfigurationError as exc:
         print(f"[Config Error] {exc}", file=sys.stderr)
         return 1

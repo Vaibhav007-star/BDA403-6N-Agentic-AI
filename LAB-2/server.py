@@ -24,11 +24,8 @@ _SESSIONS: Dict[str, OpenAIChatAssistant] = {}
 
 
 def _load_settings() -> OpenAISettings:
-    """Load credentials from LAB-2/.env, falling back to LAB-1/.env if present."""
-    lab2_env = BASE_DIR / ".env"
-    lab1_env = BASE_DIR.parent / "LAB-1" / ".env"
-    target = lab2_env if lab2_env.exists() else lab1_env
-    return load_openai_settings(env_file=target)
+    """Load credentials from Google Colab Secrets, LAB-2/.env, or OS env vars."""
+    return load_openai_settings(env_file=BASE_DIR / ".env")
 
 
 class SessionRequest(BaseModel):
