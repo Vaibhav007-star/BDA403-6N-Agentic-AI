@@ -1,0 +1,629 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Crop Yield & Soil Nutrient Analytics API",
+    "description": "A RESTful data science API for agricultural analytics built with FastAPI and Pandas. Supports farm record querying, record ingestion, descriptive yield analytics, soil health suitability scoring, and IQR outlier detection.",
+    "contact": {
+      "name": "Vaibhav (Reg: 24215227)"
+    },
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/": {
+      "get": {
+        "tags": [
+          "General"
+        ],
+        "summary": "Welcome",
+        "description": "Welcome endpoint with API overview and quick navigation links.",
+        "operationId": "welcome__get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "tags": [
+          "General"
+        ],
+        "summary": "Health Check",
+        "description": "Verify service health and dataset availability.",
+        "operationId": "health_check_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/records": {
+      "get": {
+        "tags": [
+          "Records"
+        ],
+        "summary": "Get Records",
+        "description": "Retrieve and filter agricultural records from the dataset.",
+        "operationId": "get_records_records_get",
+        "parameters": [
+          {
+            "name": "crop",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Filter by crop name (case-insensitive).",
+              "title": "Crop"
+            },
+            "description": "Filter by crop name (case-insensitive)."
+          },
+          {
+            "name": "season",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Filter by season (Kharif, Rabi, Zaid, Annual).",
+              "title": "Season"
+            },
+            "description": "Filter by season (Kharif, Rabi, Zaid, Annual)."
+          },
+          {
+            "name": "region",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Filter by state/region (case-insensitive).",
+              "title": "Region"
+            },
+            "description": "Filter by state/region (case-insensitive)."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 200,
+              "minimum": 1,
+              "description": "Maximum number of records to return.",
+              "default": 20,
+              "title": "Limit"
+            },
+            "description": "Maximum number of records to return."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Records"
+        ],
+        "summary": "Add Record",
+        "description": "Validate and append a new farm observation to the dataset.",
+        "operationId": "add_record_records_post",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CropRecordCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/actions/yield-summary": {
+      "post": {
+        "tags": [
+          "Custom Data Science Actions"
+        ],
+        "summary": "Analyze Yield Summary",
+        "description": "Custom Action 1: Compute descriptive statistics (count, mean, median, min, max, std)\nfor yield per hectare grouped by crop, season, or region.",
+        "operationId": "analyze_yield_summary_actions_yield_summary_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/YieldSummaryRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/actions/soil-health-check": {
+      "post": {
+        "tags": [
+          "Custom Data Science Actions"
+        ],
+        "summary": "Soil Health Check",
+        "description": "Custom Action 2: Evaluate soil NPK levels and pH against agronomic thresholds\nfor a target crop, returning a suitability score (0-100) and recommendations.",
+        "operationId": "soil_health_check_actions_soil_health_check_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SoilHealthRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/actions/detect-outliers": {
+      "post": {
+        "tags": [
+          "Custom Data Science Actions"
+        ],
+        "summary": "Detect Outliers",
+        "description": "Custom Action 3: Detect statistical outliers in the agricultural dataset\nusing the Interquartile Range (IQR) method.",
+        "operationId": "detect_outliers_actions_detect_outliers_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OutlierDetectionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CropRecordCreate": {
+        "properties": {
+          "crop": {
+            "type": "string",
+            "maxLength": 50,
+            "minLength": 2,
+            "title": "Crop",
+            "examples": [
+              "Rice"
+            ]
+          },
+          "season": {
+            "type": "string",
+            "enum": [
+              "Kharif",
+              "Rabi",
+              "Zaid",
+              "Annual"
+            ],
+            "title": "Season",
+            "examples": [
+              "Kharif"
+            ]
+          },
+          "region": {
+            "type": "string",
+            "maxLength": 60,
+            "minLength": 2,
+            "title": "Region",
+            "examples": [
+              "Punjab"
+            ]
+          },
+          "soil_n": {
+            "type": "number",
+            "maximum": 500.0,
+            "minimum": 0.0,
+            "title": "Soil N",
+            "description": "Nitrogen (kg/ha)",
+            "examples": [
+              88.0
+            ]
+          },
+          "soil_p": {
+            "type": "number",
+            "maximum": 300.0,
+            "minimum": 0.0,
+            "title": "Soil P",
+            "description": "Phosphorus (kg/ha)",
+            "examples": [
+              42.0
+            ]
+          },
+          "soil_k": {
+            "type": "number",
+            "maximum": 300.0,
+            "minimum": 0.0,
+            "title": "Soil K",
+            "description": "Potassium (kg/ha)",
+            "examples": [
+              40.0
+            ]
+          },
+          "soil_ph": {
+            "type": "number",
+            "maximum": 14.0,
+            "minimum": 0.0,
+            "title": "Soil Ph",
+            "description": "Soil pH (0-14)",
+            "examples": [
+              6.5
+            ]
+          },
+          "rainfall_mm": {
+            "type": "number",
+            "maximum": 10000.0,
+            "minimum": 0.0,
+            "title": "Rainfall Mm",
+            "description": "Seasonal rainfall in mm",
+            "examples": [
+              1100.0
+            ]
+          },
+          "temperature_c": {
+            "type": "number",
+            "maximum": 60.0,
+            "minimum": -10.0,
+            "title": "Temperature C",
+            "description": "Average temperature in \u00b0C",
+            "examples": [
+              27.5
+            ]
+          },
+          "area_hectares": {
+            "type": "number",
+            "maximum": 100000.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Area Hectares",
+            "description": "Cultivated area in hectares",
+            "examples": [
+              2.5
+            ]
+          },
+          "yield_tonnes": {
+            "type": "number",
+            "maximum": 1000000.0,
+            "minimum": 0.0,
+            "title": "Yield Tonnes",
+            "description": "Total harvest yield in tonnes",
+            "examples": [
+              11.0
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "crop",
+          "season",
+          "region",
+          "soil_n",
+          "soil_p",
+          "soil_k",
+          "soil_ph",
+          "rainfall_mm",
+          "temperature_c",
+          "area_hectares",
+          "yield_tonnes"
+        ],
+        "title": "CropRecordCreate",
+        "description": "Input schema for adding a new farm observation."
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "OutlierDetectionRequest": {
+        "properties": {
+          "metric": {
+            "type": "string",
+            "enum": [
+              "yield_per_hectare",
+              "rainfall_mm",
+              "soil_n",
+              "soil_p",
+              "soil_k",
+              "soil_ph",
+              "temperature_c"
+            ],
+            "title": "Metric",
+            "description": "Numeric column to inspect for outliers.",
+            "default": "rainfall_mm"
+          },
+          "crop_filter": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Crop Filter",
+            "description": "Optional crop name to restrict outlier analysis."
+          },
+          "iqr_multiplier": {
+            "type": "number",
+            "maximum": 5.0,
+            "exclusiveMinimum": 0.5,
+            "title": "Iqr Multiplier",
+            "description": "IQR fence multiplier (standard is 1.5).",
+            "default": 1.5
+          }
+        },
+        "type": "object",
+        "title": "OutlierDetectionRequest",
+        "description": "Request schema for IQR-based outlier detection."
+      },
+      "SoilHealthRequest": {
+        "properties": {
+          "crop": {
+            "type": "string",
+            "title": "Crop",
+            "description": "Target crop to evaluate soil against.",
+            "examples": [
+              "Rice"
+            ]
+          },
+          "soil_n": {
+            "type": "number",
+            "maximum": 500.0,
+            "minimum": 0.0,
+            "title": "Soil N",
+            "examples": [
+              65.0
+            ]
+          },
+          "soil_p": {
+            "type": "number",
+            "maximum": 300.0,
+            "minimum": 0.0,
+            "title": "Soil P",
+            "examples": [
+              42.0
+            ]
+          },
+          "soil_k": {
+            "type": "number",
+            "maximum": 300.0,
+            "minimum": 0.0,
+            "title": "Soil K",
+            "examples": [
+              38.0
+            ]
+          },
+          "soil_ph": {
+            "type": "number",
+            "maximum": 14.0,
+            "minimum": 0.0,
+            "title": "Soil Ph",
+            "examples": [
+              6.4
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "crop",
+          "soil_n",
+          "soil_p",
+          "soil_k",
+          "soil_ph"
+        ],
+        "title": "SoilHealthRequest",
+        "description": "Request schema for soil nutrient & pH suitability analysis."
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "YieldSummaryRequest": {
+        "properties": {
+          "group_by": {
+            "type": "string",
+            "enum": [
+              "crop",
+              "season",
+              "region"
+            ],
+            "title": "Group By",
+            "description": "Column to group yield statistics by.",
+            "default": "crop"
+          },
+          "crop_filter": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Crop Filter",
+            "description": "Optional crop name filter (e.g., Rice, Wheat)."
+          }
+        },
+        "type": "object",
+        "title": "YieldSummaryRequest",
+        "description": "Request schema for descriptive yield statistics."
+      }
+    }
+  }
+}
