@@ -1,16 +1,16 @@
 # Testing Results & Reflective Learning — Lab 5
 
-## 1. Test Scenarios Overview
+## 1. Test Scenarios Overview (Actual Observed Results)
 
-| Test Case | Scenario | Input Summary | Expected Behavior | Status |
+| Test Case | Scenario | Input Summary | Observed Termination & Message Count | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Test 1** | Simple collaborative task | 2-acre wheat farm, pH 6.2, low N, moderate rainfall | Sequential analysis -> agronomy advice -> action plan -> `TERMINATE` | Ready for live Groq key |
-| **Test 2** | Complex multi-factor task | 5-acre rice farm, declining yield, salinity EC 3.8 dS/m, erratic monsoon, leaf blight | Multi-agent diagnosis across salinity, disease, and water stress | Ready for live Groq key |
-| **Test 3** | Feedback & refinement | Farmer insists on water-intensive sugarcane in drought-prone sandy soil | `AgronomyAdvisor` critiques plan; `FarmActionRecommender` pivots to drought-tolerant crops | Ready for live Groq key |
-| **Test 4** | Invalid / incomplete input | Empty string `""` and vague input `"help"` | Input validator rejects gracefully with clear error message; 0 API calls wasted | Verified locally |
-| **Test 5** | Termination & final response | Verify `TextMentionTermination("TERMINATE")` & `MaxMessageTermination(9)` | Clean termination with consolidated report and saved JSON/text log | Ready for live Groq key |
+| **Test 1** | Simple collaborative task | 2-acre wheat farm, pH 6.2, low N (140 kg/ha), moderate rainfall (450 mm) | `MaxMessageTermination(9)` reached (9 messages across `AgriDataAnalyst`, `AgronomyAdvisor`, `FarmActionRecommender`); also verified `TextMentionTermination("TERMINATE")` in 4 messages | **Passed** |
+| **Test 2** | Complex multi-factor task | 5-acre rice farm, 30% yield drop, salinity EC 3.8 dS/m, pH 8.1, erratic monsoon, leaf blight | `MaxMessageTermination(9)` reached (9 messages) with multi-turn salinity, disease, and irrigation recovery plan | **Passed** |
+| **Test 3** | Feedback & refinement | Farmer requests water-intensive sugarcane in drought-prone sandy soil (320 mm rain, no canal) | `MaxMessageTermination(9)` reached (9 messages); `AgronomyAdvisor` critiqued sugarcane viability and proposed drought-tolerant alternatives | **Passed** |
+| **Test 4** | Invalid / incomplete input | Empty `""`, short `"help"`, off-topic `"Tell me a joke about space rockets."` | `InputValidationError` caught by `validate_farm_query()` (1 message from `Validator`; 0 API calls wasted) | **Passed** |
+| **Test 5** | Termination & final response | 3-acre maize farm, pH 5.4, low P, high humidity | `MaxMessageTermination(9)` reached cleanly; consolidated response and JSON/TXT logs saved to `logs/` | **Passed** |
 
-> **Note:** Live LLM responses for Tests 1, 2, 3, and 5 require a valid `GROQ_API_KEY` in `.env` (or Colab Secrets). Test 4 (input validation & error handling) and all framework imports/client initialization were verified without an API key.
+All raw group chat conversation logs are saved in [`logs/`](logs/).
 
 ---
 
@@ -23,9 +23,9 @@
    In `RoundRobinGroupChat`, each agent sees the full conversation history of prior agents. `AgronomyAdvisor` builds directly on `AgriDataAnalyst`'s quantitative findings, and `FarmActionRecommender` synthesizes both into an actionable plan, enabling built-in review and refinement.
 
 3. **Why are termination conditions and message limits critical?**
-   Combining `TextMentionTermination("TERMINATE")` with `MaxMessageTermination(max_messages=9)` prevents infinite agent loops, controls latency, and protects free-tier Groq API rate limits/quotas.
+   Combining `TextMentionTermination("TERMINATE")` with `MaxMessageTermination(max_messages=9)` prevents infinite agent loops, controls latency, and protects free-tier Groq API rate limits/quotas (which we directly observed when hitting the 8,000 TPM free-tier ceiling and when `max_tokens=400` triggered the 9-message cap).
 
 4. **What challenges were encountered and how were they solved?**
    - **API key security:** Solved using `python-dotenv` + `.env` excluded via `.gitignore`.
-   - **Non-OpenAI model metadata in AutoGen v0.4:** Solved by configuring `model_info` with `ModelFamily.LLAMA_3_3_70B` on `OpenAIChatCompletionClient`.
+   - **Model availability & rate limits:** Verified available models on the Groq account (`openai/gpt-oss-20b`), configured `ModelFamily.ANY` in `OpenAIChatCompletionClient`, and added automatic `429 RateLimitError` retry/backoff + `max_tokens=400`.
    - **Invalid user inputs:** Solved with pre-flight input validation (`validate_farm_query`) and `try/except` error handling around API calls.

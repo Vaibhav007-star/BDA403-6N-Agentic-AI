@@ -1,6 +1,6 @@
 # Lab 5: Smart Agriculture Multi-Agent System (AutoGen Group Chat)
 
-A collaborative multi-agent AI system built with **Microsoft AutoGen (`autogen-agentchat`)** and **Groq Free-Tier LLM API** (`llama-3.3-70b-versatile`) for real-world agricultural decision support.
+A collaborative multi-agent AI system built with **Microsoft AutoGen (`autogen-agentchat`)** and **Groq Free-Tier LLM API** (`openai/gpt-oss-20b`) for real-world agricultural decision support.
 
 ---
 
@@ -56,7 +56,7 @@ See [AGENT_PERSONAS.md](AGENT_PERSONAS.md) for full system instructions:
    - Edit `.env` and set:
      ```env
      GROQ_API_KEY=gsk_your_actual_key_here
-     GROQ_MODEL=llama-3.3-70b-versatile
+     GROQ_MODEL=openai/gpt-oss-20b
      ```
    *(If running in Google Colab, store `GROQ_API_KEY` in **Colab Secrets**.)*
 
