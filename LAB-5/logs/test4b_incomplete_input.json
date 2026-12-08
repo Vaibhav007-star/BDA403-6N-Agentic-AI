@@ -1,0 +1,13 @@
+{
+  "test_name": "test4b_incomplete_input",
+  "timestamp": "20261208_222219",
+  "query": "help",
+  "stop_reason": "InputValidationError",
+  "message_count": 1,
+  "messages": [
+    {
+      "source": "Validator",
+      "content": "Error: Incomplete input. Please include at least crop type, soil/weather conditions, and your question."
+    }
+  ]
+}

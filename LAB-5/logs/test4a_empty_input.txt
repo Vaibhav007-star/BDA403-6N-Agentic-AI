@@ -1,0 +1,7 @@
+=== test4a_empty_input (20261208_222219) ===
+Query: 
+Stop Reason: InputValidationError
+
+[1] Validator:
+Error: Input query is empty. Please provide farm details (crop, soil, weather, and problem).
+------------------------------------------------------------

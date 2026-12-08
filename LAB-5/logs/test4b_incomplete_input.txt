@@ -1,0 +1,7 @@
+=== test4b_incomplete_input (20261208_222219) ===
+Query: help
+Stop Reason: InputValidationError
+
+[1] Validator:
+Error: Incomplete input. Please include at least crop type, soil/weather conditions, and your question.
+------------------------------------------------------------

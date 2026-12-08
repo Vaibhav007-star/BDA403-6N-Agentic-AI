@@ -1,0 +1,7 @@
+=== test4c_non_agri_input (20261208_222219) ===
+Query: Tell me a joke about space rockets.
+Stop Reason: InputValidationError
+
+[1] Validator:
+Error: Query does not appear to contain agricultural context (e.g., crop, soil, irrigation, or yield details).
+------------------------------------------------------------
