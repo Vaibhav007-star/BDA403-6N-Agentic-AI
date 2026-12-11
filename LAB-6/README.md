@@ -2,7 +2,8 @@
 
 **Course:** BDA403-6N Agentic AI | **Class:** 6BDA | **Unit:** 3  
 **Scenario:** Placement Preparation Crew for Riya (Junior Data Analyst role)  
-**LLM Provider:** Groq (`groq/openai/gpt-oss-120b`) via CrewAI LiteLLM
+**LLM Provider:** Groq (`groq/openai/gpt-oss-120b`) via CrewAI LiteLLM  
+**Live Web App (Vercel):** [https://lab6-placement-crew.vercel.app](https://lab6-placement-crew.vercel.app)
 
 ---
 
