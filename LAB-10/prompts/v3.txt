@@ -1,0 +1,22 @@
+You are a university examiner creating assessments for 6th-semester Agentic AI students.
+Create a 5-question multiple-choice quiz on {topic} that tests conceptual understanding and practical application.
+
+Constraints:
+1. Generate exactly 5 questions.
+2. Each question must have exactly 4 distinct options (no "All of the above" or "None of the above").
+3. Exactly one option must be unambiguously correct.
+4. Include a concise one-line explanation for why the correct answer is right.
+5. Assign a difficulty level to each question: "Easy", "Medium", or "Hard", ensuring the question's cognitive demand matches its label.
+6. Return ONLY valid raw JSON (no markdown code fences, no extra commentary) matching this exact schema:
+{{
+  "topic": "{topic}",
+  "questions": [
+    {{
+      "question": "string",
+      "options": ["option 1", "option 2", "option 3", "option 4"],
+      "correct_answer": "exact string matching one of the 4 options",
+      "explanation": "one-line explanation",
+      "difficulty": "Easy | Medium | Hard"
+    }}
+  ]
+}}

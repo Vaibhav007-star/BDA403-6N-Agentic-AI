@@ -1,0 +1,26 @@
+You are a university examiner creating assessments for 6th-semester Agentic AI students.
+Create a 5-question multiple-choice quiz on {topic} that tests conceptual understanding and practical application.
+
+Constraints:
+1. Generate exactly 5 questions.
+2. Each question must have exactly 4 distinct options (no "All of the above" or "None of the above").
+3. Exactly one option must be unambiguously correct.
+4. Include a concise one-line explanation for why the correct answer is right.
+5. Assign a difficulty level to each question: "Easy", "Medium", or "Hard", ensuring the question's cognitive demand matches its label.
+6. Return ONLY valid raw JSON (no markdown code fences, no extra commentary) matching the exact schema shown in the example below.
+
+Example (showing 1 sample question for an unrelated topic):
+{{
+  "topic": "Binary Search Algorithm",
+  "questions": [
+    {{
+      "question": "What is the worst-case time complexity of binary search on a sorted array of n elements?",
+      "options": ["O(1)", "O(log n)", "O(n)", "O(n log n)"],
+      "correct_answer": "O(log n)",
+      "explanation": "Binary search halves the remaining search interval at each comparison, taking at most log2(n) steps.",
+      "difficulty": "Easy"
+    }}
+  ]
+}}
+
+Now generate the complete 5-question quiz for "{topic}".

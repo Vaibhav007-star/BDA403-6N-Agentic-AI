@@ -1,0 +1,76 @@
+version,topic,run,valid_json,five_questions,four_options_each,one_matching_answer,all_passed
+v1,CrewAI processes (sequential vs hierarchical),1,False,False,False,False,False
+v1,CrewAI processes (sequential vs hierarchical),2,False,False,False,False,False
+v1,CrewAI processes (sequential vs hierarchical),3,False,False,False,False,False
+v1,Behavior trees in autonomous agents,1,False,False,False,False,False
+v1,Behavior trees in autonomous agents,2,False,False,False,False,False
+v1,Behavior trees in autonomous agents,3,False,False,False,False,False
+v1,Retrieval-Augmented Generation (RAG),1,False,False,False,False,False
+v1,Retrieval-Augmented Generation (RAG),2,False,False,False,False,False
+v1,Retrieval-Augmented Generation (RAG),3,False,False,False,False,False
+v1,PEAS task environment framework,1,False,False,False,False,False
+v1,PEAS task environment framework,2,False,False,False,False,False
+v1,PEAS task environment framework,3,False,False,False,False,False
+v1,Reactive vs deliberative agents,1,False,False,False,False,False
+v1,Reactive vs deliberative agents,2,False,False,False,False,False
+v1,Reactive vs deliberative agents,3,False,False,False,False,False
+v2,CrewAI processes (sequential vs hierarchical),1,False,False,False,False,False
+v2,CrewAI processes (sequential vs hierarchical),2,False,False,False,False,False
+v2,CrewAI processes (sequential vs hierarchical),3,False,False,False,False,False
+v2,Behavior trees in autonomous agents,1,False,False,False,False,False
+v2,Behavior trees in autonomous agents,2,False,False,False,False,False
+v2,Behavior trees in autonomous agents,3,False,False,False,False,False
+v2,Retrieval-Augmented Generation (RAG),1,False,False,False,False,False
+v2,Retrieval-Augmented Generation (RAG),2,False,False,False,False,False
+v2,Retrieval-Augmented Generation (RAG),3,False,False,False,False,False
+v2,PEAS task environment framework,1,False,False,False,False,False
+v2,PEAS task environment framework,2,False,False,False,False,False
+v2,PEAS task environment framework,3,False,False,False,False,False
+v2,Reactive vs deliberative agents,1,False,False,False,False,False
+v2,Reactive vs deliberative agents,2,False,False,False,False,False
+v2,Reactive vs deliberative agents,3,False,False,False,False,False
+v3,CrewAI processes (sequential vs hierarchical),1,True,True,True,True,True
+v3,CrewAI processes (sequential vs hierarchical),2,True,True,True,True,True
+v3,CrewAI processes (sequential vs hierarchical),3,True,True,True,True,True
+v3,Behavior trees in autonomous agents,1,True,True,True,True,True
+v3,Behavior trees in autonomous agents,2,True,True,True,True,True
+v3,Behavior trees in autonomous agents,3,True,True,True,True,True
+v3,Retrieval-Augmented Generation (RAG),1,True,True,True,True,True
+v3,Retrieval-Augmented Generation (RAG),2,True,True,True,False,False
+v3,Retrieval-Augmented Generation (RAG),3,True,True,True,True,True
+v3,PEAS task environment framework,1,True,True,True,True,True
+v3,PEAS task environment framework,2,True,True,True,True,True
+v3,PEAS task environment framework,3,True,True,True,True,True
+v3,Reactive vs deliberative agents,1,True,True,True,True,True
+v3,Reactive vs deliberative agents,2,True,True,True,True,True
+v3,Reactive vs deliberative agents,3,True,True,True,True,True
+v4,CrewAI processes (sequential vs hierarchical),1,True,True,True,True,True
+v4,CrewAI processes (sequential vs hierarchical),2,True,True,True,True,True
+v4,CrewAI processes (sequential vs hierarchical),3,True,True,True,True,True
+v4,Behavior trees in autonomous agents,1,True,True,True,True,True
+v4,Behavior trees in autonomous agents,2,True,True,True,True,True
+v4,Behavior trees in autonomous agents,3,True,True,True,True,True
+v4,Retrieval-Augmented Generation (RAG),1,True,True,True,True,True
+v4,Retrieval-Augmented Generation (RAG),2,True,True,True,True,True
+v4,Retrieval-Augmented Generation (RAG),3,True,True,True,True,True
+v4,PEAS task environment framework,1,True,True,True,True,True
+v4,PEAS task environment framework,2,True,True,True,True,True
+v4,PEAS task environment framework,3,True,True,True,True,True
+v4,Reactive vs deliberative agents,1,True,True,True,True,True
+v4,Reactive vs deliberative agents,2,True,True,True,True,True
+v4,Reactive vs deliberative agents,3,True,True,True,True,True
+v5,CrewAI processes (sequential vs hierarchical),1,True,True,True,True,True
+v5,CrewAI processes (sequential vs hierarchical),2,True,True,True,True,True
+v5,CrewAI processes (sequential vs hierarchical),3,True,True,True,True,True
+v5,Behavior trees in autonomous agents,1,True,True,True,True,True
+v5,Behavior trees in autonomous agents,2,True,True,True,True,True
+v5,Behavior trees in autonomous agents,3,True,True,True,True,True
+v5,Retrieval-Augmented Generation (RAG),1,True,True,True,True,True
+v5,Retrieval-Augmented Generation (RAG),2,True,True,True,True,True
+v5,Retrieval-Augmented Generation (RAG),3,True,True,True,True,True
+v5,PEAS task environment framework,1,True,True,True,True,True
+v5,PEAS task environment framework,2,True,True,True,True,True
+v5,PEAS task environment framework,3,True,True,True,True,True
+v5,Reactive vs deliberative agents,1,True,True,True,True,True
+v5,Reactive vs deliberative agents,2,True,True,True,True,True
+v5,Reactive vs deliberative agents,3,True,True,True,True,True
