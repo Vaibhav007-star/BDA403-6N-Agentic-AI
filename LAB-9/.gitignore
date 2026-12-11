@@ -1,0 +1,16 @@
+# Environment variables / API keys (never commit!)
+.env
+*.env
+!.env.example
+
+# Vector database (per Lab 9 submission rules)
+chroma_db/
+chroma_db_*/
+
+# Python & Jupyter
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.ipynb_checkpoints/

@@ -1,0 +1,127 @@
+{
+  "total_pages": 22,
+  "total_chunks": 22,
+  "task4_eval": [
+    {
+      "question": "What is the minimum attendance required to sit for end-semester exams?",
+      "expected": "75% attendance (with up to 10% medical condonation to 65% with Dean's approval)",
+      "rag_answer": "The minimum attendance required to sit for end\u2011semester examinations is **75%** (lectures and labs combined). (Source: academic_regulations.pdf, Page: 1)",
+      "source_cited": "academic_regulations.pdf (p.1), placement_policy.pdf (p.1), student_handbook.pdf (p.1), student_handbook.pdf (p.5)",
+      "correct": "Y"
+    },
+    {
+      "question": "What is the fee for replacing a lost Student ID card?",
+      "expected": "INR 300",
+      "rag_answer": "The fee for replacing a lost Student ID card is INR\u202f300. (Source: student_handbook.pdf, Page:\u202f2)",
+      "source_cited": "academic_regulations.pdf (p.1), academic_regulations.pdf (p.4), placement_policy.pdf (p.1), student_handbook.pdf (p.2)",
+      "correct": "Y"
+    },
+    {
+      "question": "How many devices can a student register on the EduCampus Wi-Fi simultaneously?",
+      "expected": "Maximum of 3 devices",
+      "rag_answer": "A student can register up to **3 devices simultaneously** on the EduCampus Wi\u2011Fi. (Source: student_handbook.pdf, Page: 3)",
+      "source_cited": "academic_regulations.pdf (p.1), student_handbook.pdf (p.2), student_handbook.pdf (p.3), student_handbook.pdf (p.5)",
+      "correct": "Y"
+    },
+    {
+      "question": "What is the weightage of CIE and ESE in theory courses?",
+      "expected": "40% CIE and 60% ESE",
+      "rag_answer": "CIE carries 40\u202f% weightage and ESE carries 60\u202f% weightage in theory courses. (Source: academic_regulations.pdf, Page:\u202f3)",
+      "source_cited": "academic_regulations.pdf (p.1), academic_regulations.pdf (p.2), academic_regulations.pdf (p.3), academic_regulations.pdf (p.4)",
+      "correct": "Y"
+    },
+    {
+      "question": "What is the minimum CGPA required for campus placement registration?",
+      "expected": "6.50 CGPA with zero active backlogs",
+      "rag_answer": "The minimum CGPA required for campus placement registration is **6.50**. (Source: placement_policy.pdf, Page: 1)",
+      "source_cited": "academic_regulations.pdf (p.2), academic_regulations.pdf (p.5), placement_policy.pdf (p.1), student_handbook.pdf (p.5)",
+      "correct": "Y"
+    },
+    {
+      "question": "Within how many hours must a student accept or reject a job offer?",
+      "expected": "48 hours",
+      "rag_answer": "The student must accept or reject a job offer within **48 hours** (Source: placement_policy.pdf, Page: 5).",
+      "source_cited": "placement_policy.pdf (p.2), placement_policy.pdf (p.3), placement_policy.pdf (p.5), student_handbook.pdf (p.3)",
+      "correct": "Y"
+    },
+    {
+      "question": "What are the prerequisites for the BDA403-6N Agentic AI course?",
+      "expected": "BDA301 (Machine Learning) and foundational Python Programming",
+      "rag_answer": "Prerequisites for the BDA403-6N Agentic AI course are: completion of BDA301 (Machine Learning) and foundational Python Programming. (Source: course_syllabus_bda403.pdf, Page: 1)",
+      "source_cited": "course_syllabus_bda403.pdf (p.1), course_syllabus_bda403.pdf (p.2), course_syllabus_bda403.pdf (p.5), placement_policy.pdf (p.1)",
+      "correct": "Y"
+    },
+    {
+      "question": "What is the annual tuition fee for the B.Tech Data Science program?",
+      "expected": "I could not find this in the documents",
+      "rag_answer": "I could not find this in the documents",
+      "source_cited": "N/A",
+      "correct": "Y"
+    },
+    {
+      "question": "Who is the current Vice Chancellor of the university?",
+      "expected": "I could not find this in the documents",
+      "rag_answer": "I could not find this in the documents",
+      "source_cited": "N/A",
+      "correct": "Y"
+    },
+    {
+      "question": "What is the menu for Friday lunch in the campus cafeteria?",
+      "expected": "I could not find this in the documents",
+      "rag_answer": "I could not find this in the documents",
+      "source_cited": "N/A",
+      "correct": "Y"
+    }
+  ],
+  "task4_accuracy": "10/10",
+  "no_rag_comparison": [
+    {
+      "question": "What is the fee for replacing a lost Student ID card at our university?",
+      "no_rag": "I\u2019m not sure which university you\u2019re referring to. The replacement fee for a lost Student ID card can vary widely from one institution to another. Could you let me know the name of the university (or the specific campus) so I can give you the exact fee and any related details?",
+      "with_rag": "The fee for replacing a lost Student ID card is **INR\u202f300** (Source: student_handbook.pdf, Page:\u202f2)."
+    },
+    {
+      "question": "What is the minimum CGPA required for campus placement registration?",
+      "no_rag": "I\u2019m not sure which college or university you\u2019re referring to. Minimum CGPA requirements for campus\u2011placement registration vary widely\u2014some institutions set it at 2.5/3.0, others at 3.0/4.0, and some even have higher thresholds for certain departments or companies.  Could you let me know the name of the institution (or the specific program) you\u2019re asking about? That way I can give you the exact figure.",
+      "with_rag": "The minimum CGPA required for campus placement registration is **6.50**. (Source: placement_policy.pdf, Page: 1)"
+    }
+  ],
+  "task5_experiments": [
+    {
+      "setting": "Baseline (chunk=800, k=4, similarity)",
+      "chunks": 22,
+      "correct": 10,
+      "accuracy": "10/10 (100%)"
+    },
+    {
+      "setting": "Smaller Chunks (chunk=400, k=4, similarity)",
+      "chunks": 39,
+      "correct": 9,
+      "accuracy": "9/10 (90%)"
+    },
+    {
+      "setting": "Larger Chunks (chunk=1500, k=4, similarity)",
+      "chunks": 22,
+      "correct": 9,
+      "accuracy": "9/10 (90%)"
+    },
+    {
+      "setting": "Low k (chunk=800, k=2, similarity)",
+      "chunks": 22,
+      "correct": 9,
+      "accuracy": "9/10 (90%)"
+    },
+    {
+      "setting": "High k (chunk=800, k=8, similarity)",
+      "chunks": 22,
+      "correct": 9,
+      "accuracy": "9/10 (90%)"
+    },
+    {
+      "setting": "MMR Search (chunk=800, k=4, mmr)",
+      "chunks": 22,
+      "correct": 10,
+      "accuracy": "10/10 (100%)"
+    }
+  ]
+}
