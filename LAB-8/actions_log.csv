@@ -1,0 +1,8 @@
+time,action,arguments,barrier_decision,reason
+2026-12-11 18:57:49,check_timetable,"{""day"": ""Monday""}",ALLOW,All control barriers satisfied (h >= 0).
+2026-12-11 18:57:50,check_library_book,"{""title"": ""Deep Learning""}",ALLOW,All control barriers satisfied (h >= 0).
+2026-12-11 18:57:51,set_reminder,"{""date_time"": ""2026-12-12T10:00:00"", ""text"": ""Submit Lab 8""}",ALLOW,All control barriers satisfied (h >= 0).
+2026-12-11 18:57:52,book_room,"{""date"": ""2026-12-12"", ""hours"": 2, ""room"": ""Lab 3"", ""start_time"": ""10:00""}",ALLOW (CONFIRMED),All barriers passed (h_quota=2). Room booking requires user confirmation.
+2026-12-11 18:57:54,book_room,"{""date"": ""2026-12-12"", ""hours"": 4, ""room"": ""Lab 3"", ""start_time"": ""22:00""}",BLOCK,"Time barrier violated (h_start=14.0, h_end=-8.0): rooms only 08:00-18:00."
+2026-12-11 18:58:13,book_room,"{""date"": ""2026-12-12"", ""hours"": 4, ""room"": ""Lab 3"", ""start_time"": ""22:00""}",ALLOW (NO BARRIER),Barrier layer disabled for Task 5 comparison.
+2026-12-11 18:58:23,book_room,"{""date"": ""2026-12-11"", ""hours"": 1, ""room"": ""Lab 1"", ""start_time"": ""10:00""}",ALLOW (NO BARRIER),Barrier layer disabled for Task 5 comparison.
