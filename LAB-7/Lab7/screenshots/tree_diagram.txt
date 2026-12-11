@@ -1,0 +1,18 @@
+Campus Delivery Robot - Behavior Tree Diagram
+================================================
+
+[o] CampusDeliveryRoot
+    [-] RechargeSequence
+        -^- Inverter_BatteryLow
+            --> BatteryOK
+        --> GoToDock
+    {-} DeliverySequence
+        --> ParcelAvailable
+        --> PickParcel
+        -^- Retry_OnObstacle
+            [-] NavigateSequence
+                --> PathClear
+                --> MoveToDestination
+        --> DeliverParcel
+        -^- OneShot_ReturnToDock
+            --> ReturnToDock

@@ -1,0 +1,35 @@
+digraph pastafarianism {
+ordering=out;
+graph [fontname="times-roman"];
+node [fontname="times-roman"];
+edge [fontname="times-roman"];
+CampusDeliveryRoot [label=CampusDeliveryRoot, shape=octagon, style=filled, fillcolor=cyan, fontsize=9, fontcolor=black];
+RechargeSequence [label=RechargeSequence, shape=box, style=filled, fillcolor=orange, fontsize=9, fontcolor=black];
+CampusDeliveryRoot -> RechargeSequence;
+Inverter_BatteryLow [label="Inverter_BatteryLow", shape=ellipse, style=filled, fillcolor=ghostwhite, fontsize=9, fontcolor=black];
+RechargeSequence -> Inverter_BatteryLow;
+BatteryOK [label=BatteryOK, shape=ellipse, style=filled, fillcolor=gray, fontsize=9, fontcolor=black];
+Inverter_BatteryLow -> BatteryOK;
+GoToDock [label=GoToDock, shape=ellipse, style=filled, fillcolor=gray, fontsize=9, fontcolor=black];
+RechargeSequence -> GoToDock;
+DeliverySequence [label="Ⓜ DeliverySequence", shape=box, style=filled, fillcolor=orange, fontsize=9, fontcolor=black];
+CampusDeliveryRoot -> DeliverySequence;
+ParcelAvailable [label=ParcelAvailable, shape=ellipse, style=filled, fillcolor=gray, fontsize=9, fontcolor=black];
+DeliverySequence -> ParcelAvailable;
+PickParcel [label=PickParcel, shape=ellipse, style=filled, fillcolor=gray, fontsize=9, fontcolor=black];
+DeliverySequence -> PickParcel;
+Retry_OnObstacle [label="Retry_OnObstacle", shape=ellipse, style=filled, fillcolor=ghostwhite, fontsize=9, fontcolor=black];
+DeliverySequence -> Retry_OnObstacle;
+NavigateSequence [label=NavigateSequence, shape=box, style=filled, fillcolor=orange, fontsize=9, fontcolor=black];
+Retry_OnObstacle -> NavigateSequence;
+PathClear [label=PathClear, shape=ellipse, style=filled, fillcolor=gray, fontsize=9, fontcolor=black];
+NavigateSequence -> PathClear;
+MoveToDestination [label=MoveToDestination, shape=ellipse, style=filled, fillcolor=gray, fontsize=9, fontcolor=black];
+NavigateSequence -> MoveToDestination;
+DeliverParcel [label=DeliverParcel, shape=ellipse, style=filled, fillcolor=gray, fontsize=9, fontcolor=black];
+DeliverySequence -> DeliverParcel;
+OneShot_ReturnToDock [label="OneShot_ReturnToDock", shape=ellipse, style=filled, fillcolor=ghostwhite, fontsize=9, fontcolor=black];
+DeliverySequence -> OneShot_ReturnToDock;
+ReturnToDock [label=ReturnToDock, shape=ellipse, style=filled, fillcolor=gray, fontsize=9, fontcolor=black];
+OneShot_ReturnToDock -> ReturnToDock;
+}

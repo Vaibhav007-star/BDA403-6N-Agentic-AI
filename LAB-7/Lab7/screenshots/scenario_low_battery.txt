@@ -1,0 +1,114 @@
+
+======================================================================
+SCENARIO: Case B: Low Battery at Start
+Initial State -> Battery: 15%, Parcel: waiting, Obstacle: False
+======================================================================
+
+--- Tick 01 | Pos: Charging Dock | Battery: 50% | Parcel: waiting | Obstacle: False ---
+[o] CampusDeliveryRoot [*]
+    [-] RechargeSequence [*]
+        -^- Inverter_BatteryLow [✓] -- failure -> success
+            --> BatteryOK [✕] -- Battery LOW (15% < 20%)
+        --> GoToDock [*] -- Charging at dock (50%)
+    {-} DeliverySequence [-]
+        --> ParcelAvailable [-]
+        --> PickParcel [-]
+        -^- Retry_OnObstacle [-]
+            [-] NavigateSequence [-]
+                --> PathClear [-]
+                --> MoveToDestination [-]
+        --> DeliverParcel [-]
+        -^- OneShot_ReturnToDock [-]
+            --> ReturnToDock [-]
+
+
+--- Tick 02 | Pos: En route (1/3) | Battery: 45% | Parcel: in_transit | Obstacle: False ---
+[o] CampusDeliveryRoot [*]
+    [-] RechargeSequence [✕]
+        -^- Inverter_BatteryLow [✕] -- success -> failure
+            --> BatteryOK [✓] -- Battery OK (50%)
+        --> GoToDock [-] -- Charging at dock (50%)
+    {-} DeliverySequence [*]
+        --> ParcelAvailable [✓] -- Parcel waiting at Campus Office
+        --> PickParcel [✓] -- Picked up parcel at Campus Office
+        -^- Retry_OnObstacle [*] -- running [status: 0 failure from 3]
+            [-] NavigateSequence [*]
+                --> PathClear [✓] -- Path is clear
+                --> MoveToDestination [*] -- Moving to Staff Room (1/3), battery=45%
+        --> DeliverParcel [-]
+        -^- OneShot_ReturnToDock [-]
+            --> ReturnToDock [-]
+
+
+--- Tick 03 | Pos: En route (2/3) | Battery: 40% | Parcel: in_transit | Obstacle: False ---
+[o] CampusDeliveryRoot [*]
+    [-] RechargeSequence [✕]
+        -^- Inverter_BatteryLow [✕] -- success -> failure
+            --> BatteryOK [✓] -- Battery OK (45%)
+        --> GoToDock [-] -- Charging at dock (50%)
+    {-} DeliverySequence [*]
+        --> ParcelAvailable [✓] -- Parcel waiting at Campus Office
+        --> PickParcel [✓] -- Picked up parcel at Campus Office
+        -^- Retry_OnObstacle [*] -- running [status: 0 failure from 3]
+            [-] NavigateSequence [*]
+                --> PathClear [✓] -- Path is clear
+                --> MoveToDestination [*] -- Moving to Staff Room (2/3), battery=40%
+        --> DeliverParcel [-]
+        -^- OneShot_ReturnToDock [-]
+            --> ReturnToDock [-]
+
+
+--- Tick 04 | Pos: Charging Dock | Battery: 30% | Parcel: delivered | Obstacle: False ---
+[o] CampusDeliveryRoot [✓]
+    [-] RechargeSequence [✕]
+        -^- Inverter_BatteryLow [✕] -- success -> failure
+            --> BatteryOK [✓] -- Battery OK (40%)
+        --> GoToDock [-] -- Charging at dock (50%)
+    {-} DeliverySequence [✓]
+        --> ParcelAvailable [✓] -- Parcel waiting at Campus Office
+        --> PickParcel [✓] -- Picked up parcel at Campus Office
+        -^- Retry_OnObstacle [✓] -- succeeded [status: 0 failure from 3]
+            [-] NavigateSequence [✓]
+                --> PathClear [✓] -- Path is clear
+                --> MoveToDestination [✓] -- Arrived at Staff Room, battery=35%
+        --> DeliverParcel [✓] -- Delivered parcel at Staff Room
+        -^- OneShot_ReturnToDock [✓] -- oneshot completed
+            --> ReturnToDock [✓] -- Returned to Charging Dock, battery=30%
+
+
+--- Tick 05 | Pos: Charging Dock | Battery: 30% | Parcel: delivered | Obstacle: False ---
+[o] CampusDeliveryRoot [✕]
+    [-] RechargeSequence [✕]
+        -^- Inverter_BatteryLow [✕] -- success -> failure
+            --> BatteryOK [✓] -- Battery OK (30%)
+        --> GoToDock [-] -- Charging at dock (50%)
+    {-} DeliverySequence [✕]
+        --> ParcelAvailable [✕] -- No waiting parcel (status=delivered)
+        --> PickParcel [-] -- Picked up parcel at Campus Office
+        -^- Retry_OnObstacle [-] -- succeeded [status: 0 failure from 3]
+            [-] NavigateSequence [-]
+                --> PathClear [-] -- Path is clear
+                --> MoveToDestination [-] -- Arrived at Staff Room, battery=35%
+        --> DeliverParcel [-] -- Delivered parcel at Staff Room
+        -^- OneShot_ReturnToDock [-] -- oneshot completed
+            --> ReturnToDock [-] -- Returned to Charging Dock, battery=30%
+
+
+--- Tick 06 | Pos: Charging Dock | Battery: 30% | Parcel: delivered | Obstacle: False ---
+[o] CampusDeliveryRoot [✕]
+    [-] RechargeSequence [✕]
+        -^- Inverter_BatteryLow [✕] -- success -> failure
+            --> BatteryOK [✓] -- Battery OK (30%)
+        --> GoToDock [-] -- Charging at dock (50%)
+    {-} DeliverySequence [✕]
+        --> ParcelAvailable [✕] -- No waiting parcel (status=delivered)
+        --> PickParcel [-] -- Picked up parcel at Campus Office
+        -^- Retry_OnObstacle [-] -- succeeded [status: 0 failure from 3]
+            [-] NavigateSequence [-]
+                --> PathClear [-] -- Path is clear
+                --> MoveToDestination [-] -- Arrived at Staff Room, battery=35%
+        --> DeliverParcel [-] -- Delivered parcel at Staff Room
+        -^- OneShot_ReturnToDock [-] -- oneshot completed
+            --> ReturnToDock [-] -- Returned to Charging Dock, battery=30%
+
+[Completed 'Case B: Low Battery at Start' in 6 ticks]
