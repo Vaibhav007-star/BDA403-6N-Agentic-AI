@@ -1,0 +1,352 @@
+2026-12-11 08:48:53: task_name="None", task="Read the following Data Analyst job description and extract the 5 most important skills required for the role, with a brief reason for each:
+
+Role: Junior Data Analyst
+Requirements:
+- Strong SQL querying (joins, window functions, CTEs, aggregations)
+- Data cleaning & analysis in Python (Pandas, NumPy)
+- Interactive dashboards and KPI reporting in Power BI or Tableau
+- Advanced Excel (PivotTables, XLOOKUP, data modeling)
+- Statistics fundamentals (A/B testing, hypothesis testing) & clear stakeholder communication.", agent="Job Market Analyst", status="started"
+2026-12-11 08:49:23: task_name="None", task="Read the following Data Analyst job description and extract the 5 most important skills required for the role, with a brief reason for each:
+
+Role: Junior Data Analyst
+Requirements:
+- Strong SQL querying (joins, window functions, CTEs, aggregations)
+- Data cleaning & analysis in Python (Pandas, NumPy)
+- Interactive dashboards and KPI reporting in Power BI or Tableau
+- Advanced Excel (PivotTables, XLOOKUP, data modeling)
+- Statistics fundamentals (A/B testing, hypothesis testing) & clear stakeholder communication.", agent="Job Market Analyst", status="started"
+2026-12-11 08:50:45: task_name="None", task="Read the following Data Analyst job description and extract the 5 most important skills required for the role, with a brief reason for each:
+
+Role: Junior Data Analyst
+Requirements:
+- Strong SQL querying (joins, window functions, CTEs, aggregations)
+- Data cleaning & analysis in Python (Pandas, NumPy)
+- Interactive dashboards and KPI reporting in Power BI or Tableau
+- Advanced Excel (PivotTables, XLOOKUP, data modeling)
+- Statistics fundamentals (A/B testing, hypothesis testing) & clear stakeholder communication.", agent="Job Market Analyst", status="started"
+2026-12-11 08:50:47: task_name="None", task="Read the following Data Analyst job description and extract the 5 most important skills required for the role, with a brief reason for each:
+
+Role: Junior Data Analyst
+Requirements:
+- Strong SQL querying (joins, window functions, CTEs, aggregations)
+- Data cleaning & analysis in Python (Pandas, NumPy)
+- Interactive dashboards and KPI reporting in Power BI or Tableau
+- Advanced Excel (PivotTables, XLOOKUP, data modeling)
+- Statistics fundamentals (A/B testing, hypothesis testing) & clear stakeholder communication.", agent="Job Market Analyst", status="completed", output="1. **SQL querying (joins, window functions, CTEs, aggregations)** – Core for extracting, transforming, and combining data from relational databases, which is the foundation of most analyst work.  
+
+2. **Python data cleaning & analysis (Pandas, NumPy)** – Enables efficient manipulation of large datasets and implementation of analytical logic beyond what SQL can handle.  
+
+3. **Interactive dashboard creation (Power BI or Tableau)** – Required to turn raw insights into visual, self‑service reports that stakeholders can explore and act on.  
+
+4. **Advanced Excel (PivotTables, XLOOKUP, data modeling)** – Still the go‑to tool for quick ad‑hoc analysis and for collaborating with business users who rely on spreadsheets.  
+
+5. **Statistics fundamentals (A/B testing, hypothesis testing) & clear stakeholder communication** – Guarantees that conclusions are methodologically sound and that findings are presented in a way decision‑makers can understand and trust."
+2026-12-11 08:50:47: task_name="None", task="Compare the top 5 required skills from the Job Market Analyst against Riya's current profile below. Identify what she already knows, what is missing or weak, and rank her skill gaps by priority (High, Medium, Low):
+
+Candidate Profile:
+Name: Riya (Final-year student)
+Current Skills: Python basics (loops, functions, lists/dicts), SQL basics (SELECT, WHERE, basic GROUP BY), and Excel (basic formulas and charts).
+Goal: Crack a Junior Data Analyst placement in 2 weeks.", agent="Skill Gap Advisor", status="started"
+2026-12-11 08:50:51: task_name="None", task="Compare the top 5 required skills from the Job Market Analyst against Riya's current profile below. Identify what she already knows, what is missing or weak, and rank her skill gaps by priority (High, Medium, Low):
+
+Candidate Profile:
+Name: Riya (Final-year student)
+Current Skills: Python basics (loops, functions, lists/dicts), SQL basics (SELECT, WHERE, basic GROUP BY), and Excel (basic formulas and charts).
+Goal: Crack a Junior Data Analyst placement in 2 weeks.", agent="Skill Gap Advisor", status="completed", output="**Skill‑Gap Analysis for Riya (Final‑year Engineering/Data‑Science Student)**  
+
+| # | Required Skill (Job‑Market Analyst) | Riya’s Current Level | What She Already Knows | What Is Missing / Weak | Recommended Quick‑Boost Actions (2‑week focus) | Gap Priority |
+|---|--------------------------------------|----------------------|------------------------|------------------------|-----------------------------------------------|--------------|
+| 1 | **SQL querying – joins, window functions, CTEs, advanced aggregations** | **Basic** (SELECT, WHERE, simple GROUP BY) | Can write simple queries and filter data. | – No experience with **INNER/LEFT/RIGHT/FULL joins**.<br>– No knowledge of **window functions** (ROW_NUMBER, SUM OVER, etc.).<br>– No use of **CTEs** for modular queries.<br>– Limited to basic aggregations; no HAVING, sub‑queries, or complex calculations. | • Complete a focused tutorial (e.g., “SQL for Data Analysts – Joins & Window Functions”) and practice 5‑7 real‑world case studies (sales, user activity).<br>• Use free platforms (Mode Analytics SQL tutorial, LeetCode DB) to write CTE‑based queries.<br>• Build a mini‑project: extract monthly churn rate using joins + window functions. | **High** – SQL is the backbone of most junior analyst tasks; lacking joins/window functions will block most data‑extraction work. |
+| 2 | **Python data cleaning & analysis – Pandas, NumPy** | **Very Basic** (Python syntax only) | Understands loops, functions, lists/dicts. | – No exposure to **Pandas DataFrames**, **Series**, or core methods (`read_csv`, `groupby`, `merge`, `pivot`).<br>– No use of **NumPy** for vectorised operations.<br>– No practice on handling missing values, date parsing, or data type conversion. | • Follow a “Pandas Crash Course” (e.g., Kaggle’s “Python for Data Analysis” notebook).<br>• Replicate a small end‑to‑end analysis: load a CSV, clean (drop/impute nulls), compute summary stats, and export results.<br>• Use Jupyter notebooks to experiment; aim for 3‑4 notebooks covering cleaning, aggregation, and basic visualization (matplotlib/seaborn). | **High** – Most analyst roles expect the ability to manipulate data beyond what SQL can do; without Pandas the candidate cannot handle messy datasets. |
+| 3 | **Interactive dashboard creation – Power BI or Tableau** | **None** | – | No experience building visual dashboards, connecting to data sources, creating calculated fields, or publishing reports. | • Choose **Power BI (free Desktop)** or **Tableau Public** (both have free versions).<br>• Follow a 2‑day “Build Your First Dashboard” tutorial (e.g., Microsoft Learn or Tableau’s “Getting Started”).<br>• Use the same dataset from the Python/Pandas mini‑project to create a simple sales‑performance dashboard (KPIs, bar chart, time‑series). | **Medium** – Helpful for standing out, but many junior analyst roles still accept Excel‑based reporting; however, a basic dashboard can be a strong portfolio piece. |
+| 4 | **Advanced Excel – PivotTables, XLOOKUP, data modeling** | **Basic** (formulas & charts) | Can create simple formulas, basic charts. | – No experience with **PivotTables** for dynamic summarisation.<br>– Unfamiliar with **XLOOKUP** (or VLOOKUP alternatives) for data linking.<br>– No exposure to **data modeling** (Power Query, Power Pivot, relationships). | • Complete an “Excel for Data Analysts” micro‑course (e.g., Coursera/LinkedIn Learning – 3‑hour module).<br>• Build a PivotTable report on the same dataset used for SQL/Python work.<br>• Practice XLOOKUP to join two small tables within Excel.<br>• If time permits, explore Power Query to import the CSV and perform basic transformations. | **Medium** – Excel is still heavily used for ad‑hoc analysis; mastering PivotTables and XLOOKUP will allow Riya to deliver quick insights while she ramps up SQL/Python. |
+| 5 | **Statistics fundamentals & stakeholder communication** | **None / Very Limited** | – | No formal knowledge of **A/B testing, hypothesis testing, confidence intervals**, nor practice in **storytelling with data** (slide decks, executive summaries). | • Review a concise statistics cheat‑sheet (e.g., “Statistics for Data Analysts” – 2‑hour video).<br>• Run a simple A/B test simulation in Python (using `scipy.stats.ttest_ind`) on a dummy conversion dataset.<br>• Draft a 2‑page “Insight Report” summarising findings from the mini‑project, focusing on clear visuals and actionable recommendations. | **Low** – While essential for senior analyst roles, junior positions often accept a basic statistical awareness; a brief demonstration of understanding will suffice for the 2‑week timeline. |
+
+---
+
+### Prioritized Gap List (What Riya Should Tackle First)
+
+| Priority | Skill Area | Core Actions (2‑week sprint) |
+|----------|------------|------------------------------|
+| **High** | **SQL – joins, window functions, CTEs** | • 4‑hour intensive tutorial + 6 practice problems.<br>• Build a query‑driven report (e.g., monthly revenue by region) using joins & window functions. |
+| **High** | **Python – Pandas & NumPy** | • 6‑hour crash course + 2 notebooks (cleaning + aggregation).<br>• Export results to CSV for Excel/Power BI use. |
+| **Medium** | **Advanced Excel – PivotTables, XLOOKUP** | • 2‑hour guided practice on PivotTables.<br>• Apply XLOOKUP on a small lookup table.<br>• Combine with the CSV cleaned in Python. |
+| **Medium** | **Dashboarding – Power BI / Tableau** | • 3‑hour tutorial to connect to the CSV and create a simple dashboard (KPIs, trend line). |
+| **Low** | **Statistics & Communication** | • 2‑hour stats refresher + one A/B test exercise.<br>• Write a 1‑page insight summary for the dashboard. |
+
+---
+
+### Quick‑Start Roadmap (14‑day plan)
+
+| Day | Focus | Deliverable |
+|-----|-------|-------------|
+| 1‑2 | **SQL joins & window functions** | 3‑question set solved; a query that produces “running total sales per customer”. |
+| 3‑4 | **CTEs & advanced aggregations** | A CTE‑based query that calculates churn rate per month. |
+| 5‑7 | **Pandas basics** | Notebook 1: load, clean, and summarize the same dataset used in SQL. |
+| 8‑9 | **NumPy & advanced Pandas** | Notebook 2: create derived columns, group‑by aggregations, and export cleaned CSV. |
+| 10 | **Excel PivotTables & XLOOKUP** | PivotTable report on the cleaned CSV; XLOOKUP demo linking two sheets. |
+| 11‑12 | **Dashboard (Power BI or Tableau)** | Publish a 2‑page interactive dashboard using the cleaned CSV. |
+| 13 | **Statistics mini‑exercise** | Conduct a simple A/B test in Python; write a brief statistical interpretation. |
+| 14 | **Stakeholder communication** | Compile a 1‑page “Insights & Recommendations” slide deck that references the SQL query, Python analysis, and dashboard. |
+
+---
+
+**Bottom Line:**  
+Riya’s biggest immediate blockers are **SQL advanced querying** and **Python data‑analysis (Pandas/NumPy)** – both rated **High** priority. Mastering these will enable her to extract, clean, and analyze real‑world datasets, which is the core expectation for a Junior Data Analyst. Once she has a functional pipeline, she can quickly add **Advanced Excel** and a **basic dashboard** to showcase end‑to‑end capability, while a **light‑weight statistics/communication** exercise will round out her interview readiness."
+2026-12-11 08:50:51: task_name="None", task="Using the prioritized skill gaps from the Skill Gap Advisor, build a realistic day-wise 2-week (Day 1 to Day 14) study and practice plan for Riya. Include daily focus topics, a small hands-on exercise, and mock interview prep on the final days.", agent="Study Plan Coach", status="started"
+2026-12-11 08:50:57: task_name="None", task="Using the prioritized skill gaps from the Skill Gap Advisor, build a realistic day-wise 2-week (Day 1 to Day 14) study and practice plan for Riya. Include daily focus topics, a small hands-on exercise, and mock interview prep on the final days.", agent="Study Plan Coach", status="completed", output="# 2‑Week (14‑Day) Placement‑Preparation Sprint for **Riya**  
+
+**Goal:** Close the high‑priority gaps in **SQL (joins, window functions, CTEs)** and **Python‑Pandas/NumPy**, then add **Advanced Excel**, **Dashboarding**, and a quick **Statistics & Communication** wrap‑up.  
+Each day is limited to **≈ 3–4 hours** of focused work (tutorial + hands‑on + reflection).  
+
+---
+
+## 📅 Day‑by‑Day Schedule  
+
+| Day | Focus Area | Learning Objectives | Hands‑On Mini‑Task (≤ 30 min) | Deliverable / Check‑point |
+|-----|------------|----------------------|--------------------------------|---------------------------|
+| **Day 1** | **SQL – Foundations & Joins** | • Review SELECT, WHERE, GROUP BY.<br>• Understand INNER, LEFT, RIGHT, FULL joins.<br>• When to use each join type. | Write three queries on the **`sales_transactions`** sample table: <br>1. Inner join with `customers` to list purchases.<br>2. Left join with `products` to show all sales (including missing product info).<br>3. Full outer join between `sales` and `returns` to see unmatched rows. | **SQL‑Join‑Practice** notebook with three query results saved as .sql files. |
+| **Day 2** | **SQL – Window Functions** | • ROW_NUMBER, RANK, DENSE_RANK.<br>• SUM OVER, AVG OVER for running totals & moving averages.<br>• Partitioning & ordering concepts. | Using the same tables, create a query that returns **running total sales per customer** and **monthly rank of product sales**. | `window_functions.sql` – query runs without errors and returns expected columns. |
+| **Day 3** | **SQL – Common Table Expressions (CTEs)** | • Syntax of CTEs (WITH clause).<br>• Nesting CTEs for readability.<br>• Combining CTEs with window functions. | Build a CTE that first filters **active customers**, then another CTE that calculates **monthly revenue**, finally select churn‑rate (customers with no purchase in a month). | `cte_churn.sql` – produces a table with `month`, `customer_id`, `churn_flag`. |
+| **Day 4** | **SQL – Advanced Aggregations & HAVING** | • GROUP BY with multiple columns.<br>• HAVING for post‑aggregation filters.<br>• Sub‑queries in SELECT & WHERE. | Write a query to list **regions** where **average order value > $200** and **total orders > 50**. Use a sub‑query to compute the average order value. | `agg_having.sql` – returns at least 3 qualifying regions. |
+| **Day 5** | **Python – Pandas Basics** | • Load CSV → DataFrame.<br>• Inspect, dtype conversion, basic slicing.<br>• `head`, `info`, `describe`. | Load the **`sales_transactions.csv`** (same data used in SQL) into a Jupyter notebook. Perform: <br>1. Drop duplicate rows.<br>2. Identify columns with > 20 % missing values. | `01_load_clean.ipynb` – cleaned DataFrame saved as `clean_sales.csv`. |
+| **Day 6** | **Pandas – Data Cleaning Techniques** | • Handling missing values (drop / impute).<br>• Date parsing & creating time columns.<br>• `astype`, `to_datetime`. | In the notebook, fill missing `price` with the column median, parse `order_date` to datetime, and create a new column `order_month`. | Updated `clean_sales.csv` with no nulls in key columns. |
+| **Day 7** | **Pandas – Group‑by, Merge & Pivot** | • `groupby` + aggregation.<br>• `merge` (inner/left) – replicating SQL joins.<br>• `pivot_table` for quick summaries. | 1. Merge `clean_sales.csv` with a small `customers.csv` (lookup table). <br>2. Compute **monthly revenue per region** using `groupby`. <br>3. Create a pivot table showing **average order value by product category & month**. | `02_aggregation.ipynb` – contains three cells with the outputs saved as CSVs (`monthly_rev.csv`, `pivot_rev.csv`). |
+| **Day 8** | **NumPy – Vectorised Operations** | • Arrays vs. lists.<br>• Element‑wise arithmetic, broadcasting.<br>• Using `np.where` for conditional columns. | Using the merged DataFrame, add a **`discounted_price`** column: `price * (1 - discount_rate)` where `discount_rate` is a NumPy array derived from a rule (e.g., 10 % off for orders > $500). | Updated notebook cell with `discounted_price` column; export `sales_with_discount.csv`. |
+| **Day 9** | **Advanced Pandas – Feature Engineering** | • Creating lag/lead features with `shift`.<br>• Rolling windows (`rolling`, `expanding`).<br>• Exporting ready‑to‑visualise data. | 1. Add a **`cumulative_sales`** column (running total per customer). <br>2. Compute a **7‑day rolling average** of daily sales. <br>3. Save final DataFrame as `final_dataset.csv`. | `03_features.ipynb` – final CSV ready for Excel & Power BI. |
+| **Day 10** | **Excel – PivotTables & XLOOKUP** | • Build PivotTables from external data source.<br>• Use XLOOKUP to bring in supplemental info (e.g., product category).<br>• Quick formatting for readability. | Open `final_dataset.csv` in Excel: <br>1. Create a PivotTable showing **total sales & average discount by month**.<br>2. In a separate sheet, list a **product‑lookup table** and use XLOOKUP to add `category` to the main table. | Excel workbook `Riya_Excel_Analysis.xlsx` with PivotTable and XLOOKUP columns. |
+| **Day 11** | **Dashboarding – Power BI (Free Desktop)** | • Import CSV, set data types.<br>• Build relationships (if any).<br>• Create basic visuals: KPI, bar chart, line chart.<br>• Publish to Power BI Service (free). | Using `final_dataset.csv`, create a **2‑page dashboard**: <br>1. KPI cards for **Total Revenue**, **Avg Discount**, **Churn Rate**.<br>2. Trend line of **monthly revenue**.<br>3. Bar chart of **top 5 product categories**. | Power BI file `Riya_Dashboard.pbix` and a published link (or screenshot). |
+| **Day 12** | **Dashboarding – Tableau Public (Alternative)** | • Connect to CSV, create calculated fields.<br>• Build a dashboard with filters & tooltips.<br>• Export to Tableau Public for portfolio. | Replicate the Power BI dashboard in Tableau (if preferred). Publish to Tableau Public and note the URL. | Tableau workbook `Riya_TB_Dashboard.twb` + public URL. |
+| **Day 13** | **Statistics Mini‑Exercise & Mock Interview – Technical** | • Refresh hypothesis testing concepts (t‑test, confidence interval).<br>• Run an A/B test simulation in Python.<br>• Practice answering “Explain your analysis pipeline”. | 1. Generate two synthetic groups (control vs. variant) of conversion rates.<br>2. Use `scipy.stats.ttest_ind` to test significance.<br>3. Write a **5‑minute verbal explanation** of the steps you took from raw data to insight. | Notebook `04_ab_test.ipynb` with results and a **recorded 2‑minute video** (or written script) of the explanation. |
+| **Day 14** | **Stakeholder Communication & Mock Interview – Behavioral** | • Structure a data‑story (Situation‑Task‑Action‑Result).<br>• Build a 1‑page slide deck summarising the end‑to‑end project (SQL → Python → Excel → Dashboard).<br>• Conduct a mock interview (peer or mentor). | 1. Create a **single‑page PDF** titled *“Monthly Sales Insight – End‑to‑End Analysis”* with key metrics, a small chart, and actionable recommendation.<br>2. Run a 30‑minute mock interview covering: <br>   - Technical depth (SQL joins, Pandas cleaning). <br>   - Decision‑making (why you chose a particular method). <br>   - Communication (explain the dashboard to a non‑technical stakeholder). | PDF `Riya_Insight_Slide.pdf` + mock‑interview feedback notes (strengths & improvement areas). |
+
+---
+
+## 📚 Suggested Resources (quick links)
+
+| Day | Resource Type | Link |
+|-----|---------------|------|
+| 1‑4 | SQL tutorial (joins, window functions, CTEs) | <https://mode.com/sql-tutorial/> |
+| 1‑4 | LeetCode Database Easy/Medium problems | <https://leetcode.com/problemset/database/> |
+| 5‑9 | Kaggle “Python for Data Analysis” notebook (Pandas & NumPy) | <https://www.kaggle.com/learn/pandas> |
+| 5‑9 | NumPy quick‑start guide | <https://numpy.org/devdocs/user/quickstart.html> |
+| 10 | Excel PivotTable & XLOOKUP video (LinkedIn Learning) | <https://www.linkedin.com/learning/excel-pivottable-advanced-techniques> |
+| 11‑12 | Power BI Guided Learning (Microsoft) | <https://learn.microsoft.com/en-us/power-bi/guided-learning/> |
+| 11‑12 | Tableau Public “Getting Started” | <https://www.tableau.com/learn/training/20231> |
+| 13 | Statistics for Data Analysts (2‑hour video) | <https://www.youtube.com/watch?v=xxFYro8QuXA> |
+| 13‑14 | “STAR” interview technique cheat‑sheet | <https://www.thebalancecareers.com/what-is-the-star-interview-response-technique-2061629> |
+
+---
+
+## 🗒️ How to Use This Plan  
+
+1. **Set a daily timer** (e.g., 25 min Pomodoro blocks) to keep each mini‑task ≤ 30 min.  
+2. **Commit the deliverable** to a GitHub repo or a cloud folder (e.g., `riya‑prep‑repo`). This gives you a portfolio to show recruiters.  
+3. **End‑of‑day reflection** (5 min): note what was easy, what got stuck, and a quick action for the next day.  
+4. **Mock interview**: ask a friend, mentor, or use platforms like Pramp/Interviewing.io on Day 13‑14. Record the session and review the playback.  
+
+---
+
+### 🎯 End‑Result Checklist  
+
+- ✅ Ability to write **JOIN**, **WINDOW**, and **CTE** queries independently.  
+- ✅ Two clean, well‑documented **Pandas notebooks** that transform raw CSV into a ready‑to‑visualise dataset.  
+- ✅ **Excel** workbook with functional PivotTables and XLOOKUP look‑ups.  
+- ✅ Published **Power BI** (or Tableau) dashboard showcasing key KPIs.  
+- ✅ Completed **A/B test** analysis with statistical interpretation.  
+- ✅ One‑page **insight slide** and a set of **mock‑interview notes** ready for the actual interview.  
+
+Good luck, Riya! 🚀 Your 2‑week sprint will give you a concrete, end‑to‑end analyst workflow that you can talk about confidently in any junior data‑analyst interview."
+2026-12-11 08:50:57: task_name="None", task="Read the following Data Analyst job description and extract the 5 most important skills required for the role, with a brief reason for each:
+
+Role: Junior Data Analyst
+Requirements:
+- Strong SQL querying (joins, window functions, CTEs, aggregations)
+- Data cleaning & analysis in Python (Pandas, NumPy)
+- Interactive dashboards and KPI reporting in Power BI or Tableau
+- Advanced Excel (PivotTables, XLOOKUP, data modeling)
+- Statistics fundamentals (A/B testing, hypothesis testing) & clear stakeholder communication.", agent="Placement Officer", status="started"
+2026-12-11 08:50:58: task_name="None", task="Read the following Data Analyst job description and extract the 5 most important skills required for the role, with a brief reason for each:
+
+Role: Junior Data Analyst
+Requirements:
+- Strong SQL querying (joins, window functions, CTEs, aggregations)
+- Data cleaning & analysis in Python (Pandas, NumPy)
+- Interactive dashboards and KPI reporting in Power BI or Tableau
+- Advanced Excel (PivotTables, XLOOKUP, data modeling)
+- Statistics fundamentals (A/B testing, hypothesis testing) & clear stakeholder communication.", agent="Placement Officer", status="completed", output="1. **SQL querying (joins, window functions, CTEs, aggregations)** – Core for extracting, transforming, and summarizing data from relational databases, which is fundamental to any analyst’s workflow.  
+2. **Data cleaning & analysis in Python (Pandas, NumPy)** – Enables efficient manipulation, preprocessing, and exploratory analysis of large datasets, a daily requirement for junior analysts.  
+3. **Interactive dashboards and KPI reporting in Power BI or Tableau** – Allows stakeholders to visualize insights in real‑time, turning raw data into actionable business decisions.  
+4. **Advanced Excel (PivotTables, XLOOKUP, data modeling)** – Provides a versatile, widely‑used tool for quick analysis, ad‑hoc reporting, and building lightweight data models.  
+5. **Statistics fundamentals (A/B testing, hypothesis testing) & clear stakeholder communication** – Ensures analytical results are statistically sound and can be effectively explained to non‑technical audiences."
+2026-12-11 08:50:58: task_name="None", task="Compare the top 5 required skills from the Job Market Analyst against Riya's current profile below. Identify what she already knows, what is missing or weak, and rank her skill gaps by priority (High, Medium, Low):
+
+Candidate Profile:
+Name: Riya (Final-year student)
+Current Skills: Python basics (loops, functions, lists/dicts), SQL basics (SELECT, WHERE, basic GROUP BY), and Excel (basic formulas and charts).
+Goal: Crack a Junior Data Analyst placement in 2 weeks.", agent="Placement Officer", status="started"
+2026-12-11 08:51:03: task_name="None", task="Compare the top 5 required skills from the Job Market Analyst against Riya's current profile below. Identify what she already knows, what is missing or weak, and rank her skill gaps by priority (High, Medium, Low):
+
+Candidate Profile:
+Name: Riya (Final-year student)
+Current Skills: Python basics (loops, functions, lists/dicts), SQL basics (SELECT, WHERE, basic GROUP BY), and Excel (basic formulas and charts).
+Goal: Crack a Junior Data Analyst placement in 2 weeks.", agent="Placement Officer", status="completed", output="**Skill‑Gap Analysis for Riya (Final‑year Student – Target: Junior Data Analyst – 2‑week placement plan)**  
+
+| # | Required Skill (from Job‑Market Analyst) | Riya’s Current Capability | Gap Description | Gap Priority* |
+|---|-------------------------------------------|---------------------------|-----------------|---------------|
+| 1 | **SQL querying – joins, window functions, CTEs, advanced aggregations** | *SQL basics* – can write simple SELECT, WHERE, basic GROUP BY | • No experience with **INNER/LEFT/RIGHT/FULL joins** <br>• No knowledge of **window functions** (e.g., ROW_NUMBER, OVER) <br>• Unfamiliar with **Common Table Expressions (CTEs)** <br>• Lacks **complex aggregations** (ROLLUP, GROUPING SETS) | **High** |
+| 2 | **Data cleaning & analysis in Python – Pandas, NumPy** | *Python basics* – loops, functions, lists/dicts | • No exposure to **Pandas** (DataFrames, read/write, merge, groupby, pivot) <br>• No use of **NumPy** for vectorised operations <br>• No practice in **data‑wrangling, missing‑value handling, type conversion** | **High** |
+| 3 | **Interactive dashboards & KPI reporting – Power BI or Tableau** | No dashboarding experience mentioned | • Needs to learn **connecting to data sources**, **building visualisations**, **filtering & interactivity**, **publishing/share** <br>• Familiarity with **basic chart types** in Excel is a start, but Power BI/Tableau have a different workflow | **Medium** |
+| 4 | **Advanced Excel – PivotTables, XLOOKUP, data modeling** | *Excel basics* – simple formulas, charts | • No practice with **PivotTables** for multi‑dimensional summarisation <br>• Unaware of **XLOOKUP** (or VLOOKUP alternatives) for robust look‑ups <br>• No experience building **data models** (Power Query, data relationships) | **Medium** |
+| 5 | **Statistics fundamentals (A/B testing, hypothesis testing) & clear stakeholder communication** | No statistics or communication skills listed | • Needs grounding in **descriptive statistics, probability, hypothesis testing, confidence intervals** <br>• Must develop **story‑telling** skills: translating numbers into actionable insights, using simple visual aids, and presenting to non‑technical audiences | **Medium** |
+
+\* **Priority Scale**  
+- **High** – Core competency that recruiters expect junior analysts to demonstrate from day 1; lacking it will block interview progression.  
+- **Medium** – Important for differentiating candidates and for on‑the‑job effectiveness; can be acquired to a functional level within a focused 2‑week sprint.  
+- **Low** – Nice‑to‑have or can be learned later; not a show‑stopper for an entry‑level role.
+
+---
+
+### Prioritized List of Skill Gaps (Actionable Order)
+
+| Priority | Skill Gap | Why It’s Critical | Quick‑Win Target (2‑week focus) |
+|----------|-----------|-------------------|---------------------------------|
+| **High** | 1️⃣ Advanced SQL (joins, window functions, CTEs, complex aggregations) | Enables extraction of real‑world datasets; most interview tests include join‑queries. | • Complete a “SQL for Data Analysts” crash‑course (e.g., Mode Analytics SQL tutorial). <br>• Practice 10–15 join‑heavy problems + 5 window‑function exercises. |
+| **High** | 2️⃣ Python data‑analysis (Pandas & NumPy) | Core for cleaning, transforming, and exploring data at scale; most JD’s list Pandas as a must‑have. | • Finish a “Pandas Essentials” mini‑project (load CSV, clean, aggregate, visualise). <br>• Solve 5 Kaggle “Getting Started” notebooks using Pandas/NumPy. |
+| **Medium** | 3️⃣ Interactive dashboards (Power BI or Tableau) | Demonstrates ability to communicate insights visually; often a separate interview round. | • Choose one tool (Power BI free desktop or Tableau Public). <br>• Build a simple KPI dashboard from a sample sales dataset (3–4 visualisations, filters, tooltips). |
+| **Medium** | 4️⃣ Advanced Excel (PivotTables, XLOOKUP, data modeling) | Many SMEs still rely on Excel for ad‑hoc analysis; proficiency speeds up reporting. | • Create a PivotTable report on the same dataset used for the dashboard. <br>• Replace any VLOOKUP with XLOOKUP; practice Power Query data import. |
+| **Medium** | 5️⃣ Statistics basics & stakeholder communication | Validates analytical rigor and the ability to explain results; often probed in behavioural interviews. | • Review a concise “Statistics for Data Analysts” cheat‑sheet (mean, median, std, t‑test, p‑value). <br>• Draft a 2‑minute “story” explaining a simple A/B test outcome; rehearse with a peer. |
+
+---
+
+**Bottom Line:**  
+Riya already possesses foundational programming and data‑handling knowledge, but she must **rapidly upskill in advanced SQL and Python‑based data analysis** (the two high‑priority gaps). Once those are solid, she can **simultaneously build a basic dashboard, upgrade her Excel toolkit, and acquire a working grasp of statistics and communication** to round out a compelling junior‑analyst profile within the 2‑week window."
+2026-12-11 08:51:03: task_name="None", task="Using the prioritized skill gaps from the Skill Gap Advisor, build a realistic day-wise 2-week (Day 1 to Day 14) study and practice plan for Riya. Include daily focus topics, a small hands-on exercise, and mock interview prep on the final days.", agent="Placement Officer", status="started"
+2026-12-11 08:51:37: task_name="None", task="Using the prioritized skill gaps from the Skill Gap Advisor, build a realistic day-wise 2-week (Day 1 to Day 14) study and practice plan for Riya. Include daily focus topics, a small hands-on exercise, and mock interview prep on the final days.", agent="Placement Officer", status="completed", output="# 2‑Week Placement Sprint for Riya  
+**Target Role:** Junior Data Analyst  
+**Goal:** Close the high‑priority skill gaps (Advanced SQL & Python‑based data analysis) and acquire functional competence in the medium‑priority areas (Dashboarding, Advanced Excel, Statistics & Communication). The plan is designed for ~4‑5 hours of focused study + practice each day.
+
+---
+
+## Overview of the 14‑Day Schedule  
+
+| Day | Primary Focus | Hands‑On Exercise (≈30‑45 min) | Key Resources |
+|-----|---------------|--------------------------------|----------------|
+| 1 | **SQL Foundations & Basic Joins** | Write queries using `INNER` and `LEFT` joins on the *Chinook* sample database (list all customers with their total order amount). | Mode SQL Tutorial – “SQL for Data Analysts” (Chapters 1‑3) |
+| 2 | **Advanced Joins, CTEs** | Create a CTE to compute monthly sales per customer, then join to the `Employee` table to show sales by employee. | Mode SQL – “Common Table Expressions” + LeetCode “SQL 180 – Join and CTE” |
+| 3 | **Window Functions & Complex Aggregations** | Use `ROW_NUMBER()` to rank products by revenue, and a `ROLLUP` to get subtotals per category. | Mode SQL – “Window Functions”; SQLZoo “Advanced Aggregations” |
+| 4 | **SQL Practice Marathon** | Solve 12 mixed‑difficulty problems (joins, window, CTE, GROUPING SETS) on **HackerRank – SQL**. | HackerRank “SQL” practice set (selected 12 problems) |
+| 5 | **Python & Pandas – Getting Started** | Load a CSV (`sales_data.csv`) into a DataFrame, inspect shape, data types, and preview first rows. | Kaggle “Python for Data Science” (Intro notebook) |
+| 6 | **Data Cleaning with Pandas** | Identify & impute missing values, convert columns to proper dtypes, and remove duplicates. | Pandas documentation – “Missing Data” + Real‑World Data Cleaning tutorial (DataCamp) |
+| 7 | **Pandas Transformations – Groupby, Merge, Pivot** | Perform a `groupby` to compute monthly revenue, merge with a `customers` DataFrame, and create a pivot table of revenue by region & product line. | “Pandas Essentials” – DataCamp (Lesson 4‑5) |
+| 8 | **NumPy Vectorised Operations** | Use NumPy arrays to calculate Z‑scores for a numeric column and add the result back to the DataFrame. | NumPy Quickstart – “Array Operations” |
+| 9 | **Mini‑Project: End‑to‑End Analysis** | **Task:** Load `sales_data.csv`, clean it, compute key KPIs (total sales, average order value, top‑5 products), and export a summary CSV. | Combine resources from Days 5‑8; use Jupyter Notebook |
+| 10 | **Dashboarding – Power BI (or Tableau) – Data Connection** | Connect Power BI Desktop to the cleaned CSV, create a simple table visual and a bar chart of sales by month. | Microsoft Power BI Guided Learning – “Get data & transform” |
+| 11 | **Dashboarding – Interactive KPI Dashboard** | Build a 4‑visual dashboard (sales trend line, region slicer, product bar, KPI cards). Add tooltips & publish to Power BI Service (free). | Power BI – “Create a dashboard” video (YouTube) |
+| 12 | **Advanced Excel – PivotTables, XLOOKUP, Power Query** | Using the same CSV, create a PivotTable report of sales by region & month, replace a VLOOKUP with XLOOKUP, and import the file via Power Query. | ExcelJet – “PivotTable tutorial”; Microsoft Learn – “Power Query basics” |
+| 13 | **Statistics Fundamentals & Storytelling** | Conduct a simple A/B test on two marketing campaigns (use synthetic data), calculate mean, std, t‑test, and write a 2‑minute slide explaining the result. | “Statistics for Data Analysts” cheat‑sheet (Khan Academy PDF) |
+| 14 | **Mock Interview Day** – Technical + Behavioral | **Technical:** 30‑min timed SQL & Pandas coding test (use LeetCode & a Jupyter notebook). <br>**Behavioral:** Record a 5‑min “STAR” story about the A/B test (from Day 13) and a dashboard delivery (Day 11). Review recordings and note improvement points. | “Data Analyst Interview Questions” – Glassdoor; “STAR Method” guide (MindTools) |
+
+---
+
+## Detailed Day‑by‑Day Plan  
+
+### Day 1 – SQL Foundations & Basic Joins  
+- **Learning (1 h):** Review SELECT, WHERE, GROUP BY, ORDER BY. Study `INNER` & `LEFT` join syntax.  
+- **Practice (30 min):** Write the query described in the table above.  
+- **Reflection (15 min):** Note any syntax issues; create a cheat‑sheet of join types.  
+
+### Day 2 – Advanced Joins & CTEs  
+- **Learning (1 h):** RIGHT/FULL joins, introduction to CTEs (`WITH` clause).  
+- **Practice (30 min):** CTE‑based monthly sales query.  
+- **Reflection (15 min):** Summarise when to prefer a CTE vs sub‑query.  
+
+### Day 3 – Window Functions & Complex Aggregations  
+- **Learning (1 h):** `ROW_NUMBER()`, `RANK()`, `OVER (PARTITION BY…)`, `ROLLUP`, `GROUPING SETS`.  
+- **Practice (30 min):** Ranking products & subtotal query.  
+- **Reflection (15 min):** Write down 3 real‑world scenarios for each window function.  
+
+### Day 4 – SQL Practice Marathon  
+- **Warm‑up (15 min):** Review cheat‑sheet.  
+- **Practice (2 h):** Solve 12 curated problems (mix of joins, CTEs, windows).  
+- **Review (30 min):** Compare solutions; identify patterns of mistakes.  
+
+### Day 5 – Python & Pandas – Getting Started  
+- **Setup (15 min):** Install Anaconda, launch Jupyter.  
+- **Learning (45 min):** Pandas DataFrame basics, `read_csv`, `head()`, `info()`.  
+- **Exercise (30 min):** Load `sales_data.csv` and print summary stats.  
+
+### Day 6 – Data Cleaning with Pandas  
+- **Learning (45 min):** Handling missing values (`fillna`, `dropna`), dtype conversion, duplicate removal.  
+- **Exercise (30 min):** Clean the dataset; create a “cleaned_sales.csv”.  
+
+### Day 7 – Transformations – Groupby, Merge, Pivot  
+- **Learning (45 min):** `groupby` aggregation, `merge` (inner/left), `pivot_table`.  
+- **Exercise (30 min):** Compute monthly revenue per region; produce a pivot table.  
+
+### Day 8 – NumPy Vectorised Operations  
+- **Learning (30 min):** Arrays, broadcasting, basic statistical functions.  
+- **Exercise (30 min):** Compute Z‑scores for `order_amount` and add as a new column.  
+
+### Day 9 – Mini‑Project: End‑to‑End Analysis  
+- **Goal (4 h total):**  
+  1. Load & clean data (reuse Days 5‑6).  
+  2. Perform analysis (groupby, pivot, NumPy stats).  
+  3. Visualise top‑5 products using `matplotlib`/`seaborn`.  
+  4. Export a “summary_report.csv”.  
+- **Deliverable:** Jupyter notebook with markdown explanations.  
+
+### Day 10 – Dashboarding – Power BI Data Connection  
+- **Learning (45 min):** Power BI Desktop UI, “Get Data”, basic transformations.  
+- **Exercise (45 min):** Import `cleaned_sales.csv`, create a table visual & a line chart of sales over time.  
+
+### Day 11 – Dashboarding – Interactive KPI Dashboard  
+- **Learning (30 min):** Slicers, drill‑through, KPI cards, publishing.  
+- **Exercise (1 h 30 min):** Build a 4‑visual dashboard (sales trend, region slicer, product bar, KPI cards). Publish to Power BI Service and generate a share link.  
+
+### Day 12 – Advanced Excel – PivotTables, XLOOKUP, Power Query  
+- **Learning (45 min):** PivotTable creation, XLOOKUP syntax, Power Query import steps.  
+- **Exercise (45 min):** Replicate the KPI report from Power BI in Excel using a PivotTable; replace any VLOOKUP with XLOOKUP; load data via Power Query.  
+
+### Day 13 – Statistics & Storytelling  
+- **Learning (45 min):** Descriptive stats, hypothesis testing (t‑test), confidence intervals.  
+- **Exercise (45 min):** Simulate two campaign groups (n = 50 each), compute means, run a two‑sample t‑test in Python (`scipy.stats.ttest_ind`).  
+- **Communication (30 min):** Draft a 2‑minute slide (PowerPoint) narrating the test outcome; record a short video explaining it in plain language.  
+
+### Day 14 – Mock Interview Day  
+| Segment | Duration | Activity |
+|---------|----------|----------|
+| **Technical Warm‑up** | 30 min | Timed SQL test (5 questions) – use a mock interview platform or LeetCode “Data Analyst” set. |
+| **Python Coding** | 30 min | Solve a Pandas case‑study (e.g., “Calculate churn rate per month”). |
+| **Behavioral – STAR** | 30 min | Record two stories: (a) the A/B test (Day 13) and (b) delivering the Power BI dashboard (Day 11). |
+| **Feedback Loop** | 30 min | Review recordings, note strengths & improvement points; fill a self‑assessment checklist. |
+| **Final Review** | 30 min | Quick glance at cheat‑sheets for SQL joins, window functions, Pandas methods, and statistics formulas. |
+
+---
+
+## How to Use This Plan  
+
+1. **Stick to the daily time blocks** – treat each “Learning” segment as a focused study session; the “Exercise” solidifies the concept.  
+2. **Document progress** – keep a simple log (date, topic, completed exercise, any blockers). This will be invaluable for the mock interview debrief.  
+3. **Leverage the same dataset** (`sales_data.csv`) across SQL, Python, Power BI, and Excel to reinforce data‑context continuity.  
+4. **Mock interview preparation** – on Day 14, simulate a real interview environment: no notes, timed, and record yourself. Review with a peer or mentor if possible.  
+
+---
+
+### Quick Reference Cheat‑Sheets (keep handy)
+
+| Topic | Link |
+|-------|------|
+| SQL Joins & CTEs | https://mode.com/sql-tutorial/ |
+| Window Functions | https://www.sqlshack.com/sql-window-functions/ |
+| Pandas Cheat Sheet | https://pandas.pydata.org/Pandas_Cheat_Sheet.pdf |
+| NumPy Quick Reference | https://numpy.org/doc/stable/user/quickstart.html |
+| Power BI Desktop Basics | https://learn.microsoft.com/en-us/power-bi/fundamentals/desktop-getting-started |
+| Excel PivotTable Guide | https://exceljet.net/pivot-table |
+| Statistics for Data Analysts | https://www.khanacademy.org/math/statistics-probability |
+| STAR Interview Method | https://www.mindtools.com/pages/article/newCDV_89.htm |
+
+---
+
+**End of Plan** – Follow it diligently, and Riya will be ready to demonstrate the core technical abilities and communication polish that junior data‑analyst recruiters expect. Good luck! 🚀"
