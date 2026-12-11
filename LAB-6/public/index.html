@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab 6 — CrewAI Placement Preparation Crew</title>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #131a2e;
+      --panel-2: #19223b;
+      --border: #283558;
+      --text: #e6ecf8;
+      --muted: #98a6c4;
+      --accent: #60a5fa;
+      --accent-2: #34d399;
+      --warn: #fbbf24;
+      --danger: #f87171;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #17254a, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .container { max-width: 1180px; margin: 0 auto; padding: 28px 20px 60px; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 16px; margin-bottom: 24px; padding-bottom: 18px; border-bottom: 1px solid var(--border);
+    }
+    h1 { margin: 0; font-size: 1.55rem; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); font-size: 0.92rem; margin-top: 4px; }
+    .badges { display: flex; gap: 8px; flex-wrap: wrap; }
+    .badge {
+      background: var(--panel-2); border: 1px solid var(--border); border-radius: 999px;
+      padding: 6px 12px; font-size: 0.8rem; color: var(--accent);
+    }
+    .grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 20px; }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px; box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    }
+    .card h2 { margin: 0 0 12px; font-size: 1.05rem; color: #fff; }
+    label { display: block; font-size: 0.84rem; color: var(--muted); margin: 12px 0 6px; font-weight: 600; }
+    textarea {
+      width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 12px; font-family: inherit; font-size: 0.88rem;
+      line-height: 1.45; resize: vertical;
+    }
+    textarea:focus { outline: 2px solid var(--accent); border-color: transparent; }
+    .mode-row { display: flex; gap: 10px; margin-top: 10px; }
+    .mode-btn {
+      flex: 1; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--panel-2); color: var(--muted); cursor: pointer; font-weight: 600;
+      transition: all 0.15s ease;
+    }
+    .mode-btn.active {
+      background: rgba(96, 165, 250, 0.16); color: #fff; border-color: var(--accent);
+    }
+    .run-btn {
+      width: 100%; margin-top: 16px; padding: 12px 16px; border: none; border-radius: 10px;
+      background: linear-gradient(135deg, #3b82f6, #2563eb); color: #fff; font-weight: 700;
+      font-size: 0.95rem; cursor: pointer; transition: opacity 0.15s;
+    }
+    .run-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .agents-strip { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 14px; }
+    .agent-pill {
+      background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px; font-size: 0.82rem;
+    }
+    .agent-pill strong { display: block; color: #fff; margin-bottom: 2px; }
+    .agent-pill span { color: var(--muted); font-size: 0.76rem; }
+    .agent-pill.manager { border-style: dashed; opacity: 0.55; }
+    .agent-pill.manager.enabled { opacity: 1; border-color: var(--warn); }
+    .tabs { display: flex; gap: 8px; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+    .tab-btn {
+      background: transparent; border: 1px solid transparent; color: var(--muted);
+      padding: 6px 12px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.86rem;
+    }
+    .tab-btn.active { background: var(--panel-2); border-color: var(--border); color: #fff; }
+    .metrics-bar {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;
+    }
+    .metric {
+      background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px;
+      padding: 6px 10px; font-size: 0.8rem; color: var(--accent-2);
+    }
+    .output-box {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+      padding: 16px; max-height: 600px; overflow-y: auto; line-height: 1.55; font-size: 0.9rem;
+    }
+    .output-box table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.84rem; }
+    .output-box th, .output-box td { border: 1px solid var(--border); padding: 8px; text-align: left; }
+    .output-box th { background: var(--panel-2); }
+    .trace-item {
+      border-left: 3px solid var(--accent); padding: 8px 12px; margin-bottom: 12px;
+      background: var(--panel-2); border-radius: 0 8px 8px 0;
+    }
+    .trace-item .title { font-weight: 700; color: var(--accent); font-size: 0.86rem; margin-bottom: 4px; }
+    .dl-btn {
+      margin-left: auto; background: var(--panel-2); color: var(--accent); border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 0.82rem; font-weight: 600;
+    }
+    .error-msg { color: var(--danger); background: rgba(248,113,113,0.1); padding: 10px 12px; border-radius: 8px; margin-top: 10px; font-size: 0.86rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Lab 6: Placement Preparation Crew</h1>
+        <div class="sub">BDA403-6N Agentic AI • Role-Based Multi-Agent Coordination</div>
+      </div>
+      <div class="badges">
+        <span class="badge">Model: groq/openai/gpt-oss-120b</span>
+        <span class="badge">Sequential &amp; Hierarchical</span>
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- Left: Controls -->
+      <div class="card">
+        <h2>1. Configure Crew &amp; Inputs</h2>
+
+        <label>Coordination Process</label>
+        <div class="mode-row">
+          <button type="button" class="mode-btn active" id="btnSeq" onclick="setMode('sequential')">Process.sequential</button>
+          <button type="button" class="mode-btn" id="btnHier" onclick="setMode('hierarchical')">Process.hierarchical</button>
+        </div>
+
+        <div class="agents-strip">
+          <div class="agent-pill">
+            <strong>1. Job Market Analyst</strong>
+            <span>Extracts top 5 skills</span>
+          </div>
+          <div class="agent-pill">
+            <strong>2. Skill Gap Advisor</strong>
+            <span>Ranks High/Med/Low gaps</span>
+          </div>
+          <div class="agent-pill">
+            <strong>3. Study Plan Coach</strong>
+            <span>Builds 14-day plan</span>
+          </div>
+          <div class="agent-pill manager" id="mgrCard">
+            <strong>4. Placement Officer</strong>
+            <span>Manager (Hierarchical only)</span>
+          </div>
+        </div>
+
+        <label for="jobPost">Job Description (<code>{job_post}</code>)</label>
+        <textarea id="jobPost" rows="6">Role: Junior Data Analyst
+Requirements:
+- Strong SQL querying (joins, window functions, CTEs, aggregations)
+- Data cleaning & analysis in Python (Pandas, NumPy)
+- Interactive dashboards and KPI reporting in Power BI or Tableau
+- Advanced Excel (PivotTables, XLOOKUP, data modeling)
+- Statistics fundamentals (A/B testing, hypothesis testing) & clear stakeholder communication.</textarea>
+
+        <label for="profile">Candidate Profile (<code>{profile}</code>)</label>
+        <textarea id="profile" rows="4">Name: Riya (Final-year student)
+Current Skills: Python basics (loops, functions, lists/dicts), SQL basics (SELECT, WHERE, basic GROUP BY), and Excel (basic formulas and charts).
+Goal: Crack a Junior Data Analyst placement in 2 weeks.</textarea>
+
+        <button class="run-btn" id="runBtn" onclick="runCrew()">Run Placement Crew</button>
+        <div id="errorBox" class="error-msg" style="display:none;"></div>
+      </div>
+
+      <!-- Right: Results & Observability -->
+      <div class="card">
+        <div class="tabs">
+          <button class="tab-btn active" onclick="showTab('plan', this)">Final 2-Week Plan</button>
+          <button class="tab-btn" onclick="showTab('trace', this)">Agent Trace</button>
+          <button class="tab-btn" onclick="showTab('bench', this)">Lab 6 Benchmark</button>
+          <button class="dl-btn" id="dlBtn" onclick="downloadPlan()" style="display:none;">Download riya_plan.md</button>
+        </div>
+
+        <div class="metrics-bar" id="metricsBar" style="display:none;"></div>
+
+        <div id="tab-plan" class="output-box">
+          <p style="color: var(--muted);">Click <strong>Run Placement Crew</strong> to execute the live multi-agent pipeline on Groq and generate Riya's 14-day study plan.</p>
+        </div>
+
+        <div id="tab-trace" class="output-box" style="display:none;">
+          <p style="color: var(--muted);">Agent-by-agent step trace and manager delegation messages will appear here after a run.</p>
+        </div>
+
+        <div id="tab-bench" class="output-box" style="display:none;">
+          <h3>Observed CrewAI Notebook Benchmark</h3>
+          <table>
+            <thead>
+              <tr><th>Metric</th><th>Process.sequential</th><th>Process.hierarchical</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Elapsed Time</td><td>12.13s</td><td>40.27s (~3.3× slower)</td></tr>
+              <tr><td>Total Tokens</td><td>22,818</td><td>70,359 (~3.1× more)</td></tr>
+              <tr><td>Prompt / Completion</td><td>8,532 / 14,286</td><td>27,136 / 43,223</td></tr>
+              <tr><td>Manager Delegation</td><td>None (linear context chain)</td><td>Placement Officer delegates &amp; reviews each task</td></tr>
+            </tbody>
+          </table>
+          <p style="color: var(--muted); font-size: 0.85rem;">
+            Sequential execution is faster, cheaper, and equally effective for linear 3-step workflows, while Hierarchical execution adds managerial oversight and delegation at higher latency and token cost.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentMode = "sequential";
+    let lastPlanMarkdown = "";
+
+    function setMode(mode) {
+      currentMode = mode;
+      document.getElementById("btnSeq").classList.toggle("active", mode === "sequential");
+      document.getElementById("btnHier").classList.toggle("active", mode === "hierarchical");
+      document.getElementById("mgrCard").classList.toggle("enabled", mode === "hierarchical");
+    }
+
+    function showTab(name, btn) {
+      ["plan", "trace", "bench"].forEach(t => {
+        document.getElementById("tab-" + t).style.display = (t === name) ? "block" : "none";
+      });
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    async function runCrew() {
+      const btn = document.getElementById("runBtn");
+      const errBox = document.getElementById("errorBox");
+      errBox.style.display = "none";
+      btn.disabled = true;
+      btn.textContent = `Running (${currentMode})...`;
+
+      try {
+        const res = await fetch("/api/run", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            mode: currentMode,
+            job_post: document.getElementById("jobPost").value,
+            profile: document.getElementById("profile").value,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Request failed");
+
+        lastPlanMarkdown = data.final_plan || "";
+        document.getElementById("tab-plan").innerHTML = marked.parse(lastPlanMarkdown);
+        document.getElementById("dlBtn").style.display = "inline-block";
+
+        const m = data.usage_metrics || {};
+        const metricsBar = document.getElementById("metricsBar");
+        metricsBar.style.display = "flex";
+        metricsBar.innerHTML = `
+          <span class="metric">Mode: ${data.mode}</span>
+          <span class="metric">Time: ${data.elapsed_seconds}s</span>
+          <span class="metric">Total Tokens: ${m.total_tokens || 0}</span>
+          <span class="metric">Prompt / Completion: ${m.prompt_tokens || 0} / ${m.completion_tokens || 0}</span>
+        `;
+
+        const traceHtml = (data.trace || []).map(item => `
+          <div class="trace-item">
+            <div class="title">${item.agent} — ${item.task}</div>
+            <div>${marked.parse(item.output || "")}</div>
+          </div>
+        `).join("");
+        document.getElementById("tab-trace").innerHTML = traceHtml;
+      } catch (err) {
+        errBox.textContent = err.message;
+        errBox.style.display = "block";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Run Placement Crew";
+      }
+    }
+
+    function downloadPlan() {
+      const blob = new Blob([lastPlanMarkdown], { type: "text/markdown" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "riya_plan.md";
+      a.click();
+    }
+  </script>
+</body>
+</html>
